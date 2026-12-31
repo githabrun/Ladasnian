@@ -4,84 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LADAS NIAN (LADAS)</title>
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=8">
+<link rel="shortcut icon" href="favicon.png?v=8">
+<link rel="apple-touch-icon" sizes="180x180" href="logo.png?v=8">
+<link rel="manifest" href="manifest.json?v=8">
+<meta name="theme-color" content="#a55eea">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LADAS">
 <style>
 *{box-sizing:border-box;letter-spacing:.1px}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#ff9a9e 0%,#fecfef 18%,#a8edea 38%,#fed6e3 58%,#d4fc79 78%,#84fab0 100%);background-attachment:fixed;font-family:Arial,sans-serif;color:#2b1055;text-align:center;padding:0 14px}
-.card3d{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,240,245,.88));border:2px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:0 16px 30px rgba(90,40,140,.35),0 4px 0 rgba(255,105,180,.7),inset 0 1px 0 rgba(255,255,255,.9);color:#2b1055}
-.btn3d{border:none;cursor:pointer;font-weight:bold;color:#2b1055;background:linear-gradient(90deg,#ff6b6b,#ffa502,#f9e04b,#2ed573,#1e90ff,#a55eea);box-shadow:0 6px 0 #7d3c98,0 13px 22px rgba(90,40,140,.45);transition:transform .08s;text-shadow:0 1px 0 rgba(255,255,255,.7)}
-.btn3d:active{transform:translateY(4px);box-shadow:0 2px 0 #7d3c98}
-.note{display:none;width:100%;margin:8px 0 2px;padding:9px 11px;border-radius:12px;font-size:13px;font-weight:bold;color:#2b1055;background:linear-gradient(90deg,#fff3b0,#ffd6ff);border:2px solid #ff70a6;line-height:1.45;word-break:break-word}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#ff004c 0%,#ff6a00 16%,#ffd500 32%,#00e676 50%,#00b0ff 68%,#304ffe 84%,#aa00ff 100%);background-attachment:fixed;font-family:Arial,sans-serif;color:#2b1055;text-align:center;padding:0 14px}
+.card3d{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.88));border:3px solid transparent;border-radius:20px;box-shadow:0 16px 30px rgba(43,16,85,.45),0 4px 0 rgba(43,16,85,.55),inset 0 1px 0 rgba(255,255,255,.95);color:#2b1055;background-clip:padding-box;position:relative}
+.card3d::before{content:"";position:absolute;inset:-3px;border-radius:22px;padding:3px;background:linear-gradient(90deg,#ff004c,#ff6a00,#ffd500,#00e676,#00b0ff,#304ffe,#aa00ff);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn3d{border:none;cursor:pointer;font-weight:bold;color:#1a0533;background:linear-gradient(90deg,#ff004c,#ff6a00,#ffd500,#00e676,#00b0ff,#304ffe,#aa00ff);box-shadow:0 6px 0 #2b1055,0 13px 22px rgba(43,16,85,.55);transition:transform .08s;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.btn3d:active{transform:translateY(4px);box-shadow:0 2px 0 #2b1055}
+.note{display:none;width:100%;margin:8px 0 2px;padding:9px 11px;border-radius:12px;font-size:13px;font-weight:bold;color:#2b1055;background:linear-gradient(90deg,#fff59d,#ff80ab);border:2px solid #ff004c;line-height:1.45;word-break:break-word}
 #noteWallet{position:fixed;top:62px;left:12px;right:12px;width:auto;z-index:11}
 #btnWallet{position:fixed;top:14px;right:14px;padding:11px 18px;z-index:10;font-size:14px;border-radius:30px}
-#langSelect{position:fixed;top:14px;left:14px;z-index:10;padding:11px 10px;border:none;border-radius:16px;cursor:pointer;font-size:13px;font-weight:bold;color:#2b1055;background:linear-gradient(90deg,#84fab0,#8fd3f4,#cfd9df);box-shadow:0 5px 0 #5b7c99;outline:none}
-#btnDisconnect{padding:11px 22px;border-radius:24px;font-size:13.5px;margin:0 0 14px 8px;border:none;cursor:pointer;font-weight:bold;color:white;background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 5px 0 #7f1d1d}
+#langSelect{position:fixed;top:14px;left:14px;z-index:10;padding:11px 10px;border:none;border-radius:16px;cursor:pointer;font-size:13px;font-weight:bold;color:#1a0533;background:linear-gradient(90deg,#00e676,#00b0ff,#aa00ff);box-shadow:0 5px 0 #2b1055;outline:none}
+#btnDisconnect{padding:11px 22px;border-radius:24px;font-size:13.5px;margin:0 0 14px 8px;border:none;cursor:pointer;font-weight:bold;color:white;background:linear-gradient(180deg,#ff5252,#d50000 55%,#b71c1c);box-shadow:0 5px 0 #7f0000}
 #screen1{display:flex;flex-direction:column;align-items:center;width:100%;max-width:760px;margin:0 auto;padding-top:72px;gap:14px}
 #screen1>*{width:100%}
 #screen2{display:none;width:100%;max-width:760px;margin:0 auto;padding-top:72px}
-.robotWrap{position:relative;width:96px;height:96px;border-radius:50%;padding:7px;margin:0 auto;background:conic-gradient(#ff6b6b,#ffa502,#f9e04b,#2ed573,#1e90ff,#a55eea,#ff6b6b);box-shadow:0 22px 36px rgba(90,40,140,.5),0 0 48px rgba(255,105,180,.8);animation:floaty 3s ease-in-out infinite}
+.robotWrap{position:relative;width:96px;height:96px;border-radius:50%;padding:7px;margin:0 auto;background:conic-gradient(#ff004c,#ff6a00,#ffd500,#00e676,#00b0ff,#304ffe,#aa00ff,#ff004c);box-shadow:0 22px 36px rgba(43,16,85,.6),0 0 52px rgba(255,255,255,.85);animation:floaty 3s ease-in-out infinite}
 .robotInner{width:100%;height:100%;border-radius:50%;overflow:hidden}
 .robotInner img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
 @keyframes floaty{0%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-8px)}100%{transform:rotate(-2.5deg)}}
-h1.title{font-size:38px;letter-spacing:3px;line-height:1.1;margin:2px 0 0;background:linear-gradient(90deg,#d63031,#e17055,#b8860b,#00b894,#0984e3,#6c5ce7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.9))}
-p.hello{font-size:17px;margin:6px 0 0;font-weight:bold;color:#2b1055}
-p.sub{font-size:13.5px;margin:4px 0 0;color:#4a2c7a;font-weight:bold}
+h1.title{font-size:38px;letter-spacing:3px;line-height:1.1;margin:2px 0 0;background:linear-gradient(90deg,#ff004c,#ff6a00,#e6a800,#00a152,#0091ea,#304ffe,#aa00ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.95)) drop-shadow(0 4px 6px rgba(43,16,85,.45))}
+p.hello{font-size:17px;margin:6px 0 0;font-weight:bold;color:#ffffff;text-shadow:0 2px 6px rgba(43,16,85,.8)}
+p.sub{font-size:13.5px;margin:4px 0 0;color:#ffffff;font-weight:bold;text-shadow:0 2px 6px rgba(43,16,85,.8)}
 .price{width:100%;padding:14px 10px;font-size:18px;font-weight:bold}
-.price span{color:#d63031}
+.price span{color:#d50000}
 .chartBox{width:100%;padding:16px}
-.chartHead{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:bold;color:#4a2c7a}
-.chartHead b{font-size:19px;color:#d63031}
-#chartSub{font-size:12px;margin:3px 0 6px;text-align:left;color:#4a2c7a;font-weight:bold}
-#ladasChart{width:100%;height:300px;display:block;background:rgba(255,255,255,.75);border-radius:14px}
+.chartHead{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:bold;color:#4a148c}
+.chartHead b{font-size:19px;color:#d50000}
+#chartSub{font-size:12px;margin:3px 0 6px;text-align:left;color:#4a148c;font-weight:bold}
+#ladasChart{width:100%;height:300px;display:block;background:rgba(255,255,255,.9);border-radius:14px}
 .infoBox{width:100%;padding:14px 16px;font-size:12.5px;line-height:1.45}
-.infoBox b{color:#c2185b}
+.infoBox b{color:#c51162}
 .infoBox button{margin-top:8px;padding:10px 20px;border-radius:24px;font-size:12.5px}
 .welcome{font-size:13.5px;line-height:1.6;text-align:left;padding:18px 20px}
-#screen2 h1{font-size:30px;margin:6px 0 16px;background:linear-gradient(90deg,#d63031,#e17055,#b8860b,#00b894,#0984e3,#6c5ce7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.9))}
+#screen2 h1{font-size:30px;margin:6px 0 16px;background:linear-gradient(90deg,#ff004c,#ff6a00,#e6a800,#00a152,#0091ea,#304ffe,#aa00ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.95))}
 .balances{display:flex;gap:12px;margin-bottom:12px}
 .balance{flex:1;padding:16px 10px}
-.balance .label{font-size:11.5px;color:#6c3483;font-weight:bold}
+.balance .label{font-size:11.5px;color:#6a1b9a;font-weight:bold}
 .balance .value{font-size:22px;font-weight:bold;margin-top:6px;word-break:break-all;color:#2b1055}
-.balance .unit{font-size:12px;color:#c2185b;font-weight:bold}
+.balance .unit{font-size:12px;color:#c51162;font-weight:bold}
 #btnRefresh{padding:11px 22px;border-radius:24px;font-size:13.5px;margin-bottom:14px}
 .box{padding:20px 18px;margin-bottom:14px;text-align:left}
-.box h3{margin:0 0 14px;color:#6c3483;font-size:16px;letter-spacing:1px;text-align:center}
+.box h3{margin:0 0 14px;color:#6a1b9a;font-size:16px;letter-spacing:1px;text-align:center}
 .tab{display:flex;gap:10px;margin-bottom:14px}
-.tab button{flex:1;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;color:#2b1055;background:linear-gradient(90deg,#dfe6e9,#b2bec3);box-shadow:0 5px 0 #636e72}
-.tab button.active{background:linear-gradient(90deg,#ff6b6b,#ffa502,#f9e04b,#2ed573,#1e90ff,#a55eea);box-shadow:0 5px 0 #7d3c98}
-input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:2px solid #a55eea;color:#2b1055;text-align:center;background:#ffffff;outline:none;margin-bottom:12px;font-weight:bold}
+.tab button{flex:1;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;color:#2b1055;background:linear-gradient(90deg,#eceff1,#b0bec5);box-shadow:0 5px 0 #455a64}
+.tab button.active{background:linear-gradient(90deg,#ff004c,#ff6a00,#ffd500,#00e676,#00b0ff,#304ffe,#aa00ff);box-shadow:0 5px 0 #2b1055}
+input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:3px solid #aa00ff;color:#2b1055;text-align:center;background:#ffffff;outline:none;margin-bottom:12px;font-weight:bold}
 #estimate{margin:8px 0 14px;font-size:16px;color:#2b1055;text-align:center}
-#estimate b{color:#c2185b}
+#estimate b{color:#c51162}
 .bigbtn{width:100%;padding:16px;border-radius:30px;font-size:16px;margin:6px 0}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid rgba(108,52,131,.3);font-size:14px;text-align:left;color:#2b1055}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid rgba(106,27,154,.35);font-size:14px;text-align:left;color:#2b1055}
 .row b{text-align:right}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
-.donut{width:200px;height:200px;margin:6px auto 16px;border-radius:50%;background:conic-gradient(#00e5ff 0 30%,#7c4dff 30% 60%,#ff4081 60% 70%,#ffc400 70% 80%,#00e676 80% 90%,#ff6e40 90% 100%);box-shadow:0 22px 28px rgba(90,40,140,.4);display:flex;align-items:center;justify-content:center;transform:rotateX(16deg)}
+.donut{width:200px;height:200px;margin:6px auto 16px;border-radius:50%;background:conic-gradient(#00e5ff 0 30%,#651fff 30% 60%,#ff4081 60% 70%,#ffea00 70% 80%,#00e676 80% 90%,#ff3d00 90% 100%);box-shadow:0 22px 28px rgba(43,16,85,.5);display:flex;align-items:center;justify-content:center;transform:rotateX(16deg)}
 .hole{width:122px;height:122px;border-radius:50%;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2b1055}
 .contract{margin-bottom:14px;padding:16px 18px;text-align:left}
-.contract .name{font-size:13px;color:#6c3483;font-weight:bold;margin-bottom:5px}
+.contract .name{font-size:13px;color:#6a1b9a;font-weight:bold;margin-bottom:5px}
 .contract .addr{font-size:12px;word-break:break-all;font-family:monospace;color:#2b1055}
 .contract .actions{margin-top:12px;display:flex;gap:10px}
-.contract .actions button,.contract .actions a{flex:1;padding:12px;border:none;border-radius:12px;text-align:center;color:#2b1055;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#84fab0,#8fd3f4,#a18cd1);box-shadow:0 4px 0 #5b7c99}
-#modalWallet{display:none;position:fixed;inset:0;z-index:20;background:rgba(43,16,85,.75);align-items:center;justify-content:center;padding:20px}
+.contract .actions button,.contract .actions a{flex:1;padding:12px;border:none;border-radius:12px;text-align:center;color:#1a0533;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#00e676,#00b0ff,#aa00ff);box-shadow:0 4px 0 #2b1055}
+#modalWallet{display:none;position:fixed;inset:0;z-index:20;background:rgba(26,5,51,.8);align-items:center;justify-content:center;padding:20px}
 .modalInner{width:100%;max-width:340px;padding:24px;border-radius:22px}
-.modalInner button.pick{width:100%;padding:16px;margin-top:10px;border:none;border-radius:14px;color:#2b1055;font-size:16px;font-weight:bold;cursor:pointer;text-align:left;background:linear-gradient(90deg,#ffecd2,#fcb69f,#a8edea,#fed6e3)}
-.modalInner button.close{margin-top:16px;background:none;border:none;color:#c2185b;font-size:15px;cursor:pointer;font-weight:bold}
+.modalInner button.pick{width:100%;padding:16px;margin-top:10px;border:none;border-radius:14px;color:#1a0533;font-size:16px;font-weight:bold;cursor:pointer;text-align:left;background:linear-gradient(90deg,#ffd500,#00e676,#00b0ff,#aa00ff)}
+.modalInner button.close{margin-top:16px;background:none;border:none;color:#c51162;font-size:15px;cursor:pointer;font-weight:bold}
 #walletInfo{display:none;margin-top:14px;font-size:13px;line-height:1.55;color:#2b1055}
-.small{font-size:12.5px;line-height:1.5;color:#4a2c7a;font-weight:bold}
+.small{font-size:12.5px;line-height:1.5;color:#ffffff;font-weight:bold;text-shadow:0 2px 6px rgba(43,16,85,.85)}
+.box .small,.card3d .small{color:#4a148c;text-shadow:none}
 .chartRanges{display:flex;gap:8px;justify-content:flex-start;margin:12px 0}
-.chartRanges button{flex:1;border:2px solid #a55eea;background:#ffffff;color:#2b1055;border-radius:10px;padding:9px 0;font-size:13px;font-weight:700;cursor:pointer}
-.chartRanges button.active{background:linear-gradient(90deg,#ff6b6b,#f9e04b,#2ed573,#1e90ff);color:#2b1055}
+.chartRanges button{flex:1;border:2px solid #aa00ff;background:#ffffff;color:#2b1055;border-radius:10px;padding:9px 0;font-size:13px;font-weight:700;cursor:pointer}
+.chartRanges button.active{background:linear-gradient(90deg,#ff004c,#ffd500,#00e676,#00b0ff,#aa00ff);color:#1a0533}
 .siteFooter{width:100%;max-width:760px;margin:22px auto 0;padding:0 0 28px;color:#2b1055}
 .footerCard{padding:22px 20px 18px;text-align:center}
-.footerLogo{font-size:22px;font-weight:bold;letter-spacing:3px;background:linear-gradient(90deg,#d63031,#e17055,#b8860b,#00b894,#0984e3,#6c5ce7);-webkit-background-clip:text;background-clip:text;color:transparent}
-.footerTag{font-size:12.5px;font-weight:bold;color:#4a2c7a;margin:6px 0 16px;line-height:1.5}
+.footerLogo{font-size:22px;font-weight:bold;letter-spacing:3px;background:linear-gradient(90deg,#ff004c,#ff6a00,#e6a800,#00a152,#0091ea,#304ffe,#aa00ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.footerTag{font-size:12.5px;font-weight:bold;color:#4a148c;margin:6px 0 16px;line-height:1.5}
 .footerLinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-.footerLinks a{flex:1;min-width:140px;padding:12px 10px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:bold;color:#2b1055;background:linear-gradient(90deg,#84fab0,#8fd3f4,#a18cd1);box-shadow:0 4px 0 #5b7c99}
-.footerLine{height:2px;border-radius:2px;background:linear-gradient(90deg,#ff6b6b,#ffa502,#f9e04b,#2ed573,#1e90ff,#a55eea);margin:0 0 14px}
-.footerNote{font-size:11.5px;line-height:1.6;color:#4a2c7a;font-weight:bold}
-.footerCopy{font-size:11.5px;color:#6c3483;font-weight:bold;margin-top:12px;letter-spacing:1px}
+.footerLinks a{flex:1;min-width:140px;padding:12px 10px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:bold;color:#1a0533;background:linear-gradient(90deg,#00e676,#00b0ff,#aa00ff);box-shadow:0 4px 0 #2b1055}
+.footerLine{height:4px;border-radius:4px;background:linear-gradient(90deg,#ff004c,#ff6a00,#ffd500,#00e676,#00b0ff,#304ffe,#aa00ff);margin:0 0 14px}
+.footerNote{font-size:11.5px;line-height:1.6;color:#4a148c;font-weight:bold}
+.footerCopy{font-size:11.5px;color:#6a1b9a;font-weight:bold;margin-top:12px;letter-spacing:1px}
 @media(min-width:760px){#screen1,#screen2{max-width:820px}#ladasChart{height:380px}h1.title{font-size:46px}}
 @media(max-width:600px){#screen1,#screen2{padding-top:68px}h1.title{font-size:32px}#ladasChart{height:240px}.box{padding:18px 14px}.welcome{padding:16px}.balance .value{font-size:18px}}
 </style>
@@ -94,7 +102,7 @@ input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:2px solid
 <button id="btnWallet" class="btn3d" onclick="connectWallet(this)">🔗 <span data-i18n="connect">Connect Wallet</span></button>
 <div id="noteWallet" class="note"></div>
 <div id="screen1">
-<div><div class="robotWrap"><div class="robotInner"><img src="logo.png" alt="LADAS NIAN"></div></div></div>
+<div><div class="robotWrap"><div class="robotInner"><img src="logo.png?v=8" alt="LADAS NIAN"></div></div></div>
 <div><h1 class="title">LADAS NIAN</h1>
 <p class="hello" data-i18n="hello">Hello Everyone!</p>
 <p class="sub" data-i18n="sub">Gaming token on the Polygon network</p></div>
@@ -150,13 +158,13 @@ input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:2px solid
 <button class="btn3d bigbtn" onclick="copyText(document.getElementById('refLink').value,this)">📋 <span data-i18n="copyRef">Copy Referral Link</span></button>
 </div>
 <div class="box card3d"><h3>🍩 TOKENOMICS</h3>
-<div class="donut"><div class="hole"><b>200,000,000</b><span style="color:#c2185b;font-weight:bold">LADAS</span></div></div>
+<div class="donut"><div class="hole"><b>200,000,000</b><span style="color:#c51162;font-weight:bold">LADAS</span></div></div>
 <div class="row"><span><span class="dot" style="background:#00e5ff"></span><span data-i18n="community">Community</span></span><b>30% • 60,000,000</b></div>
-<div class="row"><span><span class="dot" style="background:#7c4dff"></span><span data-i18n="liquidity">Liquidity</span></span><b>30% • 60,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#651fff"></span><span data-i18n="liquidity">Liquidity</span></span><b>30% • 60,000,000</b></div>
 <div class="row"><span><span class="dot" style="background:#ff4081"></span>Reward &amp; Gaming</span><b>10% • 20,000,000</b></div>
-<div class="row"><span><span class="dot" style="background:#ffc400"></span><span data-i18n="team">Team (Vesting)</span></span><b>10% • 20,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#ffea00"></span><span data-i18n="team">Team (Vesting)</span></span><b>10% • 20,000,000</b></div>
 <div class="row"><span><span class="dot" style="background:#00e676"></span>Marketing</span><b>10% • 20,000,000</b></div>
-<div class="row"><span><span class="dot" style="background:#ff6e40"></span><span data-i18n="reserve">Reserve</span></span><b>10% • 20,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#ff3d00"></span><span data-i18n="reserve">Reserve</span></span><b>10% • 20,000,000</b></div>
 </div>
 <div class="box card3d"><h3>🗺️ ROADMAP</h3>
 <div class="row"><span data-i18n="m1">March 2027</span><b data-i18n="r1">LADAS Launch</b></div>
@@ -170,7 +178,7 @@ input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:2px solid
 <div class="row"><span data-i18n="m9">November 2027</span><b>Partner</b></div>
 <div class="row"><span data-i18n="m10">December 2027</span><b data-i18n="r10">Listing Preparation</b></div>
 <div class="row"><span data-i18n="m11">January 2028</span><b>Road to Exchange</b></div>
-<div class="row"><span data-i18n="m12">February 2028</span><b style="color:#c2185b">ON EXCHANGE</b></div>
+<div class="row"><span data-i18n="m12">February 2028</span><b style="color:#c51162">ON EXCHANGE</b></div>
 </div>
 <div class="contract card3d"><div class="name">🪙 LADAS Token Contract</div>
 <div class="addr">0x065C4beeACfefA98D4773a443E64020e07CF26Ab</div>
@@ -366,19 +374,19 @@ const pol=d.prices.map(p=>p[1]),ladas=pol.map(p=>p/100);
 const last=ladas[ladas.length-1],first=ladas[0];const chg=((last-first)/first*100).toFixed(2);
 document.getElementById('ladasIdr').textContent=idr(last);
 document.getElementById('chartSub').innerHTML=t('perLadas')+' • 1 POL = '+idr(pol[pol.length-1])+
-' • <b style="color:'+(chg>=0?'#00b894':'#d63031')+'">'+(chg>=0?'▲ +':'▼ ')+chg+'% ('+chartRange+')</b>';
+' • <b style="color:'+(chg>=0?'#00a152':'#d50000')+'">'+(chg>=0?'▲ +':'▼ ')+chg+'% ('+chartRange+')</b>';
 drawChart(ladas,chg>=0);return;}catch(e){}}
 document.getElementById('ladasIdr').textContent='-';document.getElementById('chartSub').textContent=t('chartFail')}
 function drawChart(data,up){const c=document.getElementById('ladasChart'),x=c.getContext('2d');
 const W=c.width,H=c.height,pad=16;const min=Math.min(...data),max=Math.max(...data),range=(max-min)||1;
-x.clearRect(0,0,W,H);x.strokeStyle='rgba(108,52,131,.25)';x.lineWidth=1;
+x.clearRect(0,0,W,H);x.strokeStyle='rgba(106,27,154,.3)';x.lineWidth=1;
 for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke()}
 const px=i=>pad+i*(W-2*pad)/(data.length-1);const py=v=>H-pad-(v-min)/range*(H-2*pad);
 x.beginPath();data.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
-x.strokeStyle=up?'#00b894':'#d63031';x.lineWidth=5;x.lineJoin='round';x.stroke();
+x.strokeStyle=up?'#00a152':'#d50000';x.lineWidth=5;x.lineJoin='round';x.stroke();
 x.lineTo(px(data.length-1),H);x.lineTo(px(0),H);x.closePath();
-x.fillStyle=up?'rgba(0,184,148,.18)':'rgba(214,48,49,.15)';x.fill();
-x.beginPath();x.arc(px(data.length-1),py(data[data.length-1]),8,0,7);x.fillStyle='#e17055';x.fill()}
+x.fillStyle=up?'rgba(0,230,118,.25)':'rgba(255,0,76,.2)';x.fill();
+x.beginPath();x.arc(px(data.length-1),py(data[data.length-1]),8,0,7);x.fillStyle='#ff6a00';x.fill()}
 setLang(lang);setInterval(loadChart,60000);
 </script>
 </body>
