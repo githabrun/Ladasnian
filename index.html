@@ -13,6 +13,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LADAS">
 <style>
+.sosmed{display:flex;justify-content:center;margin:12px 0 4px;perspective:600px}
+.sosmed a{width:58px;height:58px;border-radius:50%;display:block;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.8),0 0 20px rgba(255,0,0,.55);animation:melayang3d 3s ease-in-out infinite}
+.sosmed img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12)}
+@keyframes melayang3d{0%,100%{transform:translateY(0) rotateY(-10deg)}50%{transform:translateY(-6px) rotateY(10deg)}}
+*{box-sizing:border-box;letter-spacing:.1px}
 *{box-sizing:border-box;letter-spacing:.1px}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#ff004c 0%,#ff6a00 16%,#ffd500 32%,#00e676 50%,#00b0ff 68%,#304ffe 84%,#aa00ff 100%);background-attachment:fixed;font-family:Arial,sans-serif;color:#2b1055;text-align:center;padding:0 14px}
 .card3d{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,255,255,.88));border:3px solid transparent;border-radius:20px;box-shadow:0 16px 30px rgba(43,16,85,.45),0 4px 0 rgba(43,16,85,.55),inset 0 1px 0 rgba(255,255,255,.95);color:#2b1055;background-clip:padding-box;position:relative}
@@ -192,6 +197,7 @@ input{width:100%;padding:16px;font-size:18px;border-radius:14px;border:3px solid
 <footer class="siteFooter"><div class="footerCard card3d">
 <div class="footerLogo">🌶️ LADAS NIAN</div>
 <div class="footerTag">Token meme di jaringan Polygon.<br>Pedas boleh, panik jangan.</div>
+ <div class="sosmed"><a href="https://t.me/+B1vAiQ7ofuE5YWQ1" target="_blank" rel="noopener"><img src="telegram.png?v=1" alt="Telegram Ladasnian"></a></div>
 <div class="footerLinks">
 <a href="https://polygonscan.com/token/0x065C4beeACfefA98D4773a443E64020e07CF26Ab" target="_blank">🪙 Token LADAS</a>
 <a href="https://polygonscan.com/address/0x9bF32B507a88FC1aC41084E593b894Aa0481Ae5C" target="_blank">🔁 Buy / Sell</a>
