@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRYVANTOR (KRAX)</title> <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 8%,rgba(54,110,105,.12) 0%,transparent 42%),linear-gradient(180deg,#111a1b 0%,#0d1415 55%,#090f10 100%);font-family:Arial,sans-serif;color:white;text-align:center;padding:12px}
+.card3d{background:linear-gradient(145deg,rgba(35,48,46,.96),rgba(17,27,26,.98));border:1px solid rgba(193,164,93,.48);border-radius:18px;box-shadow:0 16px 30px rgba(0,0,0,.55),0 4px 0 rgba(0,120,180,.55),inset 0 1px 0 rgba(255,255,255,.30)}
+.btn3d{border:none;cursor:pointer;font-weight:bold;color:#111;background:linear-gradient(180deg,#ffe98a 0%,#f0b90b 48%,#c98f04 100%);box-shadow:0 6px 0 #8a6203,0 13px 22px rgba(0,0,0,.5);transition:transform .08s}
+.btn3d:active{transform:translateY(4px);box-shadow:0 2px 0 #8a6203}
+.note{display:none;width:100%;margin:8px 0 2px;padding:9px 11px;border-radius:12px;font-size:13px;font-weight:bold;color:#ffe98a;background:rgba(240,185,11,.14);border:1px solid rgba(240,185,11,.65);line-height:1.45;word-break:break-word}
+#noteWallet{position:fixed;top:58px;left:12px;right:12px;width:auto;z-index:11;background:rgba(4,16,31,.95)}
+#btnWallet{position:fixed;top:12px;right:12px;padding:10px 16px;z-index:10;font-size:14px;border-radius:30px}
+#langSelect{position:fixed;top:12px;left:12px;z-index:10;padding:10px 8px;border:none;border-radius:14px;cursor:pointer;font-size:13px;font-weight:bold;color:#111;background:linear-gradient(180deg,#7fecff,#b9a66a);box-shadow:0 5px 0 #66572d;outline:none}
+#btnDisconnect{padding:9px 18px;border-radius:20px;font-size:13px;margin:0 0 13px 8px;border:none;cursor:pointer;font-weight:bold;color:white;background:linear-gradient(180deg,#ff7a7a,#e03131 55%,#b91c1c);box-shadow:0 5px 0 #7f1d1d}
+#screen1{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:calc(100svh - 24px);width:100%;max-width:1180px;padding-top:52px;gap:9px}
+.robotWrap{position:relative;width:104px;height:104px;border-radius:50%;padding:7px;margin:0 auto;background:conic-gradient(from 210deg,#0b3557,#c9b477,#06223c,#7fecff,#0b3557);box-shadow:0 22px 36px rgba(0,0,0,.70),0 0 48px rgba(0,200,255,.55);animation:floaty 3s ease-in-out infinite}
+.robotInner{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.robotInner img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+@keyframes floaty{0%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-8px)}100%{transform:rotate(-2.5deg)}}
+h1.title{font-size:34px;letter-spacing:3px;margin:2px 0 0;color:#c9b477;text-shadow:0 2px 0 #0477a8,0 0 30px rgba(0,200,255,.65)}
+p.hello{font-size:16px;margin:0;font-weight:bold}
+p.sub{font-size:13px;opacity:.84;margin:2px 0 0}
+.price{width:100%;padding:10px 8px;font-size:17px;font-weight:bold}
+.price span{color:#f0b90b}
+.chartBox{width:100%;padding:12px 12px 10px}
+.chartHead{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:bold;color:#c9c3ad}
+.chartHead b{font-size:19px;color:#f0b90b}
+#chartSub{font-size:12px;opacity:.9;margin:3px 0 6px;text-align:left}
+#kraxChart{width:100%;height:clamp(260px,48vh,520px);display:block;background:rgba(5,10,10,.35);border-radius:10px}
+.infoBox{width:100%;padding:8px 10px;font-size:11.5px;line-height:1.45}
+.infoBox b{color:#f0b90b}
+.infoBox button{margin-top:6px;padding:7px 14px;border-radius:20px;font-size:12.5px}
+#screen2{display:none;width:100%;max-width:1180px;padding-top:52px}
+#screen2 h1{font-size:29px;color:#c9b477;margin:4px 0 13px}
+.balances{display:flex;gap:11px;margin-bottom:13px}
+.balance{flex:1;padding:13px 7px}
+.balance .label{font-size:11.5px;color:#c9c3ad;font-weight:bold}
+.balance .value{font-size:20px;font-weight:bold;margin-top:5px;word-break:break-all}
+.balance .unit{font-size:12px;color:#f0b90b;font-weight:bold}
+#btnRefresh{padding:9px 18px;border-radius:20px;font-size:13px;margin-bottom:13px}
+.box{padding:17px;margin-bottom:13px}
+.box h3{margin:0 0 12px;color:#c9b477}
+.tab{display:flex;gap:10px;margin-bottom:13px}
+.tab button{flex:1;padding:13px;border:none;border-radius:13px;font-weight:bold;font-size:16px;cursor:pointer;color:white;background:linear-gradient(180deg,#1b4268,#102c49);box-shadow:0 5px 0 #071a2d}
+.tab button.active{color:#04101f;background:linear-gradient(180deg,#7fecff,#b9a66a 55%,#0093c4);box-shadow:0 5px 0 #66572d}
+input{width:100%;padding:15px;font-size:18px;border-radius:13px;border:1px solid rgba(0,200,255,.8);color:white;text-align:center;background:#020b16;outline:none;margin-bottom:10px}
+#estimate{margin:6px 0 13px;font-size:17px}
+#estimate b{color:#f0b90b}
+.bigbtn{width:100%;padding:15px;border-radius:30px;font-size:16px;margin:5px 0}
+.row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid rgba(0,200,255,.25);font-size:14.5px;text-align:left}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.donut{width:220px;height:220px;margin:8px auto 14px;border-radius:50%;background:conic-gradient(#00e5ff 0 30%,#7c4dff 30% 60%,#ff4081 60% 70%,#ffc400 70% 80%,#00e676 80% 90%,#ff6e40 90% 100%);box-shadow:0 22px 28px rgba(0,0,0,.55),inset 0 -14px 22px rgba(0,0,0,.35),inset 0 12px 18px rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transform:rotateX(16deg)}
+.hole{width:122px;height:122px;border-radius:50%;background:#04101f;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 8px 16px rgba(0,0,0,.7)}
+.contract{margin-bottom:13px;padding:14px;text-align:left}
+.contract .name{font-size:13px;color:#c9b477;font-weight:bold;margin-bottom:5px}
+.contract .addr{font-size:12px;word-break:break-all;font-family:monospace}
+.contract .actions{margin-top:10px;display:flex;gap:8px}
+.contract .actions button,.contract .actions a{flex:1;padding:10px;border:none;border-radius:11px;text-align:center;color:white;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none;background:linear-gradient(180deg,#1e4a75,#12314f);box-shadow:0 4px 0 #071a2d}
+#modalWallet{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:20px}
+.modalInner{width:100%;max-width:340px;padding:22px}
+.modalInner button.pick{width:100%;padding:15px;margin-top:10px;border:none;border-radius:13px;color:white;font-size:16px;font-weight:bold;cursor:pointer;text-align:left;background:linear-gradient(180deg,#1e4a75,#12314f)}
+.modalInner button.close{margin-top:16px;background:none;border:none;color:#f0b90b;font-size:15px;cursor:pointer;font-weight:bold}
+#walletInfo{display:none;margin-top:14px;font-size:13px;line-height:1.55}
+.small{font-size:12.5px;opacity:.85;line-height:1.5}
+
+.chartRanges{display:flex;gap:7px;justify-content:flex-start;margin:10px 0}
+.chartRanges button{border:1px solid #75663d;background:#202725;color:#e8dfc5;border-radius:7px;padding:8px 14px;font-weight:700;cursor:pointer}
+.chartRanges button.active{background:linear-gradient(180deg,#d4c18a,#927b42);color:#101514}
+.siteFooter{padding:22px 10px 30px;color:#aaa58f;font-size:12px;border-top:1px solid rgba(201,180,119,.2);margin-top:12px}
+@media(min-width:760px){#screen1{display:flex;max-width:1180px;min-height:auto;gap:18px;padding-top:75px}#screen1 .chartBox{max-width:100%}#screen2{max-width:1180px}.balances{max-width:700px;margin-left:auto;margin-right:auto}.title{font-size:46px!important}}
+@media(max-width:600px){body{padding:10px}#screen1,#screen2{padding-top:60px}#kraxChart{height:260px}.chartRanges button{padding:7px 11px}.balances{gap:7px}.balance .value{font-size:16px}}
+</style>
+</head>
+<body>
+<select id="langSelect" onchange="setLang(this.value)">
+<option value="en">🌐 EN</option><option value="id">🌐 ID</option>
+<option value="zh">🌐 中文</option><option value="ms">🌐 Melayu</option><option value="vi">🌐 Việt</option>
+</select>
+<button id="btnWallet" class="btn3d" onclick="connectWallet(this)">🔗 <span data-i18n="connect">Connect Wallet</span></button>
+<div id="noteWallet" class="note"></div>
+
+<div id="screen1">
+<div><div class="robotWrap"><div class="robotInner"><img src="logo.png" alt="KRYVANTOR"></div></div></div>
+<div><h1 class="title">KRYVANTOR</h1>
+<p class="hello" data-i18n="hello">Hello Everyone!</p>
+<p class="sub" data-i18n="sub">Gaming token on the Polygon network</p></div>
+<div class="chartBox card3d">
+<div class="chartHead"><span>📈 KRAX / IDR</span><b id="kraxIdr">Loading...</b></div>
+<div id="chartSub">POL / IDR live</div>
+<div class="chartRanges" aria-label="Chart interval"><button class="active" onclick="setChartRange('5m',this)">5m</button><button onclick="setChartRange('30m',this)">30m</button><button onclick="setChartRange('1h',this)">1h</button><button onclick="setChartRange('1d',this)">1D</button><button onclick="setChartRange('1mo',this)">1M</button></div>
+<canvas id="kraxChart" width="680" height="380"></canvas>
+</div>
+<div class="price card3d"><span data-i18n="price">PRICE 1 Polygon</span> : <span>100 KRAX</span></div>
+<div class="infoBox card3d">
+<span data-i18n="info1"></span> <b>githabrun.github.io/Gold-stone</b><br>
+<button class="btn3d" onclick="copyText(WEB_URL,this)">📋 <span data-i18n="copyLink">Copy Link</span></button>
+</div>
+<p class="small" data-i18n="hint">Connect your wallet to enter trading</p>
+</div>
+
+<div id="screen2">
+<h1 data-i18n="tradeTitle">Trade KRAX</h1>
+<div class="balances">
+<div class="balance card3d"><div class="label">💜 POLYGON WALLET</div><div class="value" id="balPOL">-</div><div class="unit">POL</div></div>
+<div class="balance card3d"><div class="label">🪙 KRAX WALLET</div><div class="value" id="balKRAX">-</div><div class="unit">KRAX</div></div>
+</div>
+<button id="btnRefresh" class="btn3d" onclick="loadAll(this)">🔄 <span data-i18n="refresh">Refresh</span></button>
+<button id="btnDisconnect" onclick="disconnectWallet(this)">🚪 <span id="disconnectLabel">Disconnect</span></button>
+<div class="box card3d">
+<div class="tab">
+<button id="tabBuy" class="active" onclick="setMode('buy')" data-i18n="buy">BUY</button>
+<button id="tabSell" onclick="setMode('sell')" data-i18n="sell">SELL</button>
+</div>
+<input id="amount" type="number" inputmode="decimal" placeholder="POL" oninput="calculate()">
+<div id="estimate"></div>
+<button id="btnTrade" class="btn3d bigbtn" onclick="trade(this)">BUY KRAX</button>
+</div>
+<div class="box card3d">
+<h3>🤝 AFFILIATE 10 LEVEL</h3>
+<div class="row"><span>Level 1</span><b>3%</b></div>
+<div class="row"><span>Level 2</span><b>2%</b></div>
+<div class="row"><span>Level 3 - 10</span><b>0.5% / level</b></div>
+<div class="row"><span>Marketing</span><b>1%</b></div>
+<p class="small" data-i18n="bonusInfo"></p>
+<div class="row"><span data-i18n="direct"></span><b id="directCount">-</b></div>
+<div class="row"><span data-i18n="network"></span><b id="networkCount">-</b></div>
+<div class="row"><span data-i18n="claimable"></span><b id="claimable">-</b></div>
+<button class="btn3d bigbtn" onclick="registerMe(this)" data-i18n="register">Register Affiliate</button>
+<button class="btn3d bigbtn" onclick="claimBonus(this)" data-i18n="claim">Claim Bonus</button>
+<input id="refLink" readonly style="font-size:12px">
+<button class="btn3d bigbtn" onclick="copyText(document.getElementById('refLink').value,this)">📋 <span data-i18n="copyRef">Copy Referral Link</span></button>
+</div>
+<div class="box card3d">
+<h3>🍩 TOKENOMICS</h3>
+<div class="donut"><div class="hole"><b>210,000,000</b><span style="color:#c9b477;font-weight:bold">KRAX</span></div></div>
+<div class="row"><span><span class="dot" style="background:#00e5ff"></span><span data-i18n="community">Community</span></span><b>30% • 63,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#7c4dff"></span><span data-i18n="liquidity">Liquidity</span></span><b>30% • 63,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#ff4081"></span>Reward &amp; Gaming</span><b>10% • 21,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#ffc400"></span><span data-i18n="team">Team (Vesting)</span></span><b>10% • 21,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#00e676"></span>Marketing</span><b>10% • 21,000,000</b></div>
+<div class="row"><span><span class="dot" style="background:#ff6e40"></span><span data-i18n="reserve">Reserve</span></span><b>10% • 21,000,000</b></div>
+</div>
+<div class="box card3d">
+<h3>🗺️ ROADMAP</h3>
+<div class="row"><span data-i18n="m1">March 2027</span><b data-i18n="r1">KRAX Launch</b></div>
+<div class="row"><span data-i18n="m2">April 2027</span><b data-i18n="community">Community</b></div>
+<div class="row"><span data-i18n="m3">May 2027</span><b data-i18n="r3">Community Airdrop</b></div>
+<div class="row"><span data-i18n="m4">June 2027</span><b data-i18n="r4">DEX Liquidity</b></div>
+<div class="row"><span data-i18n="m5">July 2027</span><b>Reward &amp; Gaming</b></div>
+<div class="row"><span data-i18n="m6">August 2027</span><b>Marketing</b></div>
+<div class="row"><span data-i18n="m7">September 2027</span><b data-i18n="r7">Audit &amp; Security</b></div>
+<div class="row"><span data-i18n="m8">October 2027</span><b data-i18n="r8">Ecosystem</b></div>
+<div class="row"><span data-i18n="m9">November 2027</span><b>Partner</b></div>
+<div class="row"><span data-i18n="m10">December 2027</span><b data-i18n="r10">Listing Preparation</b></div>
+<div class="row"><span data-i18n="m11">January 2028</span><b>Road to Exchange</b></div>
+<div class="row"><span data-i18n="m12">February 2028</span><b style="color:#f0b90b">ON EXCHANGE</b></div>
+</div>
+<div class="contract card3d">
+<div class="name">🪙 KRAX Token Contract</div>
+<div class="addr">0x105058D011261d8E73B3D6b76f7AcAbC340824ca</div>
+<div class="actions">
+<button onclick="copyText('0x105058D011261d8E73B3D6b76f7AcAbC340824ca',this)">📋 Copy</button>
+<a href="https://polygonscan.com/token/0x105058D011261d8E73B3D6b76f7AcAbC340824ca" target="_blank">🔍 Polygonscan</a>
+</div></div>
+<div class="contract card3d">
+<div class="name">🔁 Buy / Sell &amp; Affiliate Contract</div>
+<div class="addr">0xd2E16dD8AAB753F5FC8961183444a0a8Cf988b53</div>
+<div class="actions">
+<button onclick="copyText('0xd2E16dD8AAB753F5FC8961183444a0a8Cf988b53',this)">📋 Copy</button>
+<a href="https://polygonscan.com/address/0xd2E16dD8AAB753F5FC8961183444a0a8Cf988b53" target="_blank">🔍 Polygonscan</a>
+</div></div>
+<div style="height:20px"></div>
+<footer class="siteFooter">○ KRYVANTOR • CRYPTO TOKEN DESIGN • 2026 ○</footer>
+</div>
+
+<div id="modalWallet"><div class="modalInner card3d">
+<h3 style="margin:0" data-i18n="chooseWallet">Choose Your Wallet</h3>
+<button class="pick" onclick="openWallet('metamask')">🦊 MetaMask</button>
+<button class="pick" onclick="openWallet('trust')">🛡️ Trust Wallet</button>
+<button class="pick" onclick="openWallet('okx')">⭕ OKX Wallet</button>
+<button class="pick" onclick="openWallet('tp')">👛 TokenPocket</button>
+<div id="discoveredWallets"></div>
+<p class="small">WalletConnect / QR connection requires a configured WalletConnect project ID.</p>
+<div id="walletInfo"><span data-i18n="stillFail"></span><br><b>githabrun.github.io/Gold-stone</b></div>
+<button class="close" onclick="closeModal()" data-i18n="close">Close</button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const T={
+en:{connect:"Connect Wallet",hello:"Hello Everyone!",sub:"Gaming token on the Polygon network",info1:"⚠️ Wallet will not connect from Chrome? Open in your wallet browser:",copyLink:"Copy Link",price:"PRICE 1 Polygon",hint:"Connect your wallet to enter trading",tradeTitle:"Trade KRAX",refresh:"Refresh Balance",buy:"BUY",sell:"SELL",buyBtn:"BUY KRAX",sellBtn:"SELL KRAX",chooseWallet:"Choose Your Wallet",stillFail:"Still cannot connect? Open this link inside your wallet browser:",close:"Close",enterPOL:"Enter POL amount",enterKRAX:"Enter KRAX amount",receive:"You receive",afterFee:"after 10% sell fee",copied:"✅ Copied",cancelled:"Connection cancelled",balFail:"Failed to load balance",enterFirst:"Enter an amount first",confirmBuy:"Confirm the purchase in your wallet...",sent:"Transaction sent, waiting...",buyOk:"✅ KRAX purchase successful!",step1:"Step 1: allow the contract to take your KRAX...",step2:"Step 2: confirm the sale...",sellOk:"✅ Sale successful, POL sent to your wallet!",failed:"Failed: ",disconnect:"Disconnect",disconnected:"Disconnected. See you again!",bonusInfo:"Bonus: 5 direct people = 5% of their total purchases. Network of 10 = 3% of network purchases.",direct:"Direct people below you",network:"Total network below you",claimable:"Claimable bonus",register:"Register Affiliate",claim:"Claim Bonus",copyRef:"Copy Referral Link",regOk:"✅ Affiliate registered",alreadyReg:"You are already registered",claimOk:"✅ Bonus claimed",community:"Community",liquidity:"Liquidity",team:"Team (Vesting)",reserve:"Reserve",m1:"March 2027",m2:"April 2027",m3:"May 2027",m4:"June 2027",m5:"July 2027",m6:"August 2027",m7:"September 2027",m8:"October 2027",m9:"November 2027",m10:"December 2027",m11:"January 2028",m12:"February 2028",r1:"KRAX Launch",r3:"Community Airdrop",r4:"DEX Liquidity",r7:"Audit & Security",r8:"Ecosystem",r10:"Listing Preparation",chartFail:"Price unavailable, retrying...",perKrax:"per 1 KRAX",days7:"7 days"},
+id:{connect:"Connect Wallet",hello:"Hallo Semuanya!",sub:"Token gaming di jaringan Polygon",info1:"⚠️ Wallet tidak tersambung dari Chrome? Buka di browser wallet:",copyLink:"Copy Link",price:"HARGA 1 Polygon",hint:"Connect wallet untuk masuk jual beli",tradeTitle:"Jual Beli KRAX",refresh:"Refresh Saldo",buy:"BELI",sell:"JUAL",buyBtn:"BELI KRAX",sellBtn:"JUAL KRAX",chooseWallet:"Pilih Wallet Anda",stillFail:"Masih tidak bisa? Buka link ini di browser wallet Anda:",close:"Tutup",enterPOL:"Masukkan jumlah POL",enterKRAX:"Masukkan jumlah KRAX",receive:"Anda dapat",afterFee:"setelah potongan sell 10%",copied:"✅ Tersalin",cancelled:"Koneksi dibatalkan",balFail:"Gagal memuat saldo",enterFirst:"Isi jumlah dulu",confirmBuy:"Konfirmasi pembelian di wallet...",sent:"Transaksi terkirim, menunggu...",buyOk:"✅ Berhasil beli KRAX!",step1:"Langkah 1: izinkan kontrak mengambil KRAX Anda...",step2:"Langkah 2: konfirmasi penjualan...",sellOk:"✅ Berhasil jual, POL masuk wallet!",failed:"Gagal: ",disconnect:"Disconnect",disconnected:"Sudah disconnect. Sampai jumpa!",bonusInfo:"Bonus: 5 orang langsung = 5% dari total pembelian mereka. Jaringan 10 orang = 3% dari total pembelian jaringan.",direct:"Orang langsung di bawahmu",network:"Total jaringan di bawahmu",claimable:"Bonus bisa diklaim",register:"Daftar Affiliate",claim:"Klaim Bonus",copyRef:"Copy Link Referral",regOk:"✅ Affiliate terdaftar",alreadyReg:"Kamu sudah terdaftar",claimOk:"✅ Bonus berhasil diklaim",community:"Komunitas",liquidity:"Likuiditas",team:"Tim (Vesting)",reserve:"Cadangan",m1:"Maret 2027",m2:"April 2027",m3:"Mei 2027",m4:"Juni 2027",m5:"Juli 2027",m6:"Agustus 2027",m7:"September 2027",m8:"Oktober 2027",m9:"November 2027",m10:"Desember 2027",m11:"Januari 2028",m12:"Februari 2028",r1:"Peluncuran KRAX",r3:"Airdrop Komunitas",r4:"Likuiditas DEX",r7:"Audit & Keamanan",r8:"Ekosistem",r10:"Persiapan Listing",chartFail:"Harga belum tersedia, mencoba lagi...",perKrax:"per 1 KRAX",days7:"7 hari"},
+zh:{connect:"连接钱包",hello:"大家好！",sub:"Polygon 网络上的游戏代币",info1:"⚠️ 在 Chrome 无法连接钱包？请在钱包浏览器中打开：",copyLink:"复制链接",price:"价格 1 Polygon",hint:"连接钱包进入交易",tradeTitle:"交易 KRAX",refresh:"刷新余额",buy:"买入",sell:"卖出",buyBtn:"买入 KRAX",sellBtn:"卖出 KRAX",chooseWallet:"选择您的钱包",stillFail:"还是无法连接？请在钱包浏览器中打开此链接：",close:"关闭",enterPOL:"输入 POL 数量",enterKRAX:"输入 KRAX 数量",receive:"您将收到",afterFee:"扣除 10% 卖出费用后",copied:"✅ 已复制",cancelled:"连接已取消",balFail:"余额加载失败",enterFirst:"请先输入数量",confirmBuy:"请在钱包中确认购买...",sent:"交易已发送，等待中...",buyOk:"✅ 成功买入 KRAX！",step1:"第 1 步：允许合约使用您的 KRAX...",step2:"第 2 步：确认卖出...",sellOk:"✅ 卖出成功，POL 已发送到您的钱包！",failed:"失败：",disconnect:"断开连接",disconnected:"已断开连接。再见！",bonusInfo:"奖励：5 名直接下线 = 他们总购买额的 5%。10 人网络 = 网络购买额的 3%。",direct:"您的直接下线",network:"您的总网络",claimable:"可领取奖励",register:"注册联盟",claim:"领取奖励",copyRef:"复制推荐链接",regOk:"✅ 联盟注册成功",alreadyReg:"您已注册",claimOk:"✅ 奖励已领取",community:"社区",liquidity:"流动性",team:"团队（锁仓）",reserve:"储备",m1:"2027年3月",m2:"2027年4月",m3:"2027年5月",m4:"2027年6月",m5:"2027年7月",m6:"2027年8月",m7:"2027年9月",m8:"2027年10月",m9:"2027年11月",m10:"2027年12月",m11:"2028年1月",m12:"2028年2月",r1:"KRAX 上线",r3:"社区空投",r4:"DEX 流动性",r7:"审计与安全",r8:"生态系统",r10:"上市准备",chartFail:"价格暂不可用，正在重试...",perKrax:"每 1 KRAX",days7:"7 天"},
+ms:{connect:"Sambung Dompet",hello:"Hai Semua!",sub:"Token permainan di rangkaian Polygon",info1:"⚠️ Dompet tidak dapat disambung dari Chrome? Buka dalam pelayar dompet:",copyLink:"Salin Pautan",price:"HARGA 1 Polygon",hint:"Sambung dompet untuk masuk dagangan",tradeTitle:"Dagang KRAX",refresh:"Segar Semula Baki",buy:"BELI",sell:"JUAL",buyBtn:"BELI KRAX",sellBtn:"JUAL KRAX",chooseWallet:"Pilih Dompet Anda",stillFail:"Masih tidak boleh? Buka pautan ini dalam pelayar dompet anda:",close:"Tutup",enterPOL:"Masukkan jumlah POL",enterKRAX:"Masukkan jumlah KRAX",receive:"Anda terima",afterFee:"selepas potongan jualan 10%",copied:"✅ Disalin",cancelled:"Sambungan dibatalkan",balFail:"Gagal memuatkan baki",enterFirst:"Isi jumlah dahulu",confirmBuy:"Sahkan pembelian dalam dompet...",sent:"Transaksi dihantar, menunggu...",buyOk:"✅ Berjaya beli KRAX!",step1:"Langkah 1: benarkan kontrak mengambil KRAX anda...",step2:"Langkah 2: sahkan jualan...",sellOk:"✅ Berjaya jual, POL masuk dompet!",failed:"Gagal: ",disconnect:"Putus Sambungan",disconnected:"Sudah putus sambungan. Jumpa lagi!",bonusInfo:"Bonus: 5 orang terus = 5% daripada jumlah pembelian mereka. Rangkaian 10 orang = 3% daripada pembelian rangkaian.",direct:"Orang terus di bawah anda",network:"Jumlah rangkaian di bawah anda",claimable:"Bonus boleh dituntut",register:"Daftar Affiliate",claim:"Tuntut Bonus",copyRef:"Salin Pautan Rujukan",regOk:"✅ Affiliate berdaftar",alreadyReg:"Anda sudah berdaftar",claimOk:"✅ Bonus berjaya dituntut",community:"Komuniti",liquidity:"Kecairan",team:"Pasukan (Vesting)",reserve:"Rizab",m1:"Mac 2027",m2:"April 2027",m3:"Mei 2027",m4:"Jun 2027",m5:"Julai 2027",m6:"Ogos 2027",m7:"September 2027",m8:"Oktober 2027",m9:"November 2027",m10:"Disember 2027",m11:"Januari 2028",m12:"Februari 2028",r1:"Pelancaran KRAX",r3:"Airdrop Komuniti",r4:"Kecairan DEX",r7:"Audit & Keselamatan",r8:"Ekosistem",r10:"Persediaan Penyenaraian",chartFail:"Harga belum tersedia, mencuba lagi...",perKrax:"setiap 1 KRAX",days7:"7 hari"},
+vi:{connect:"Kết Nối Ví",hello:"Xin Chào Mọi Người!",sub:"Token game trên mạng Polygon",info1:"⚠️ Ví không kết nối được từ Chrome? Mở trong trình duyệt ví:",copyLink:"Sao Chép Liên Kết",price:"GIÁ 1 Polygon",hint:"Kết nối ví để vào giao dịch",tradeTitle:"Giao Dịch KRAX",refresh:"Làm Mới Số Dư",buy:"MUA",sell:"BÁN",buyBtn:"MUA KRAX",sellBtn:"BÁN KRAX",chooseWallet:"Chọn Ví Của Bạn",stillFail:"Vẫn không được? Mở liên kết này trong trình duyệt ví của bạn:",close:"Đóng",enterPOL:"Nhập số lượng POL",enterKRAX:"Nhập số lượng KRAX",receive:"Bạn nhận",afterFee:"sau phí bán 10%",copied:"✅ Đã sao chép",cancelled:"Đã hủy kết nối",balFail:"Không tải được số dư",enterFirst:"Nhập số lượng trước",confirmBuy:"Xác nhận mua trong ví...",sent:"Đã gửi giao dịch, đang chờ...",buyOk:"✅ Mua KRAX thành công!",step1:"Bước 1: cho phép hợp đồng lấy KRAX của bạn...",step2:"Bước 2: xác nhận bán...",sellOk:"✅ Bán thành công, POL đã vào ví!",failed:"Thất bại: ",disconnect:"Ngắt Kết Nối",disconnected:"Đã ngắt kết nối. Hẹn gặp lại!",bonusInfo:"Thưởng: 5 người trực tiếp = 5% tổng mua của họ. Mạng 10 người = 3% tổng mua của mạng.",direct:"Người trực tiếp dưới bạn",network:"Tổng mạng dưới bạn",claimable:"Thưởng có thể nhận",register:"Đăng Ký Affiliate",claim:"Nhận Thưởng",copyRef:"Sao Chép Liên Kết Giới Thiệu",regOk:"✅ Đã đăng ký affiliate",alreadyReg:"Bạn đã đăng ký rồi",claimOk:"✅ Đã nhận thưởng",community:"Cộng Đồng",liquidity:"Thanh Khoản",team:"Đội Ngũ (Vesting)",reserve:"Dự Trữ",m1:"Tháng 3 2027",m2:"Tháng 4 2027",m3:"Tháng 5 2027",m4:"Tháng 6 2027",m5:"Tháng 7 2027",m6:"Tháng 8 2027",m7:"Tháng 9 2027",m8:"Tháng 10 2027",m9:"Tháng 11 2027",m10:"Tháng 12 2027",m11:"Tháng 1 2028",m12:"Tháng 2 2028",r1:"Ra Mắt KRAX",r3:"Airdrop Cộng Đồng",r4:"Thanh Khoản DEX",r7:"Kiểm Toán & Bảo Mật",r8:"Hệ Sinh Thái",r10:"Chuẩn Bị Niêm Yết",chartFail:"Chưa có giá, đang thử lại...",perKrax:"mỗi 1 KRAX",days7:"7 ngày"}};
+let lang=localStorage.getItem('krax_lang2')||'en';
+let mode='buy',myAccount='',lastBtn=null;
+const SALE_CONTRACT='0xd2E16dD8AAB753F5FC8961183444a0a8Cf988b53';
+const TOKEN_CONTRACT='0x105058D011261d8E73B3D6b76f7AcAbC340824ca';
+const LINK='githabrun.github.io/Gold-stone/',WEB_URL='https://'+LINK;
+const AFF_ABI=['function register(address)','function buy() payable','function sell(uint256)','function claimBonus()','function claimableBonus(address) view returns (uint256)','function directCount(address) view returns (uint256)','function networkCount(address) view returns (uint256)','function registered(address) view returns (bool)'];
+const refParam=new URLSearchParams(location.search).get('ref');
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:4});
+function note(btn,msg){document.querySelectorAll('.note').forEach(n=>n.style.display='none');if(!msg)return;if(btn)lastBtn=btn;const b=btn||lastBtn;
+if(!b||b.id=='btnWallet'||b.id=='btnDisconnect'){const n=document.getElementById('noteWallet');n.textContent=msg;n.style.display='block';return}
+let n=b.nextElementSibling;if(!n||!n.classList.contains('note')){n=document.createElement('div');n.className='note';b.after(n)}
+n.textContent=msg;n.style.display='block';n.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function setLang(l){lang=l;localStorage.setItem('krax_lang2',l);document.documentElement.lang=l;
+document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+document.getElementById('langSelect').value=l;document.getElementById('disconnectLabel').textContent=t('disconnect');setMode(mode);loadChart()}
+function copyText(txt,btn){if(!txt)return;navigator.clipboard.writeText(txt);note(btn,t('copied'))}
+function closeModal(){document.getElementById('modalWallet').style.display='none'}
+let activeProvider=null, discoveredProviders=[];
+const providerLabel=p=>p?.info?.name||p?.info?.rdns||'Injected Wallet';
+function discoverWallets(){
+ const box=document.getElementById('discoveredWallets');if(!box)return;box.innerHTML='';
+ discoveredProviders.forEach(entry=>{const b=document.createElement('button');b.className='pick';b.textContent='🔐 '+providerLabel(entry);b.onclick=()=>connectWithProvider(entry.provider);box.appendChild(b);});
+}
+window.addEventListener('eip6963:announceProvider',ev=>{const d=ev.detail;if(d?.provider&&!discoveredProviders.some(x=>x.info?.uuid===d.info?.uuid)){discoveredProviders.push(d);discoverWallets();}});
+window.dispatchEvent(new Event('eip6963:requestProvider'));
+function openWallet(w){
+ const map={metamask:'https://metamask.app.link/dapp/'+LINK,trust:'https://link.trustwallet.com/open_url?coin_id=966&url='+encodeURIComponent(WEB_URL),okx:'okx://wallet/dapp/url?dappUrl='+encodeURIComponent(WEB_URL),tp:'tpoutside://open?params='+encodeURIComponent(JSON.stringify({url:WEB_URL}))};
+ if(map[w])location.href=map[w];document.getElementById('walletInfo').style.display='block';
+}
+async function connectWallet(btn){
+ if(myAccount)return;
+ const candidates=[...discoveredProviders.map(x=>x.provider)];
+ if(window.ethereum?.providers)candidates.push(...window.ethereum.providers);
+ if(window.ethereum)candidates.push(window.ethereum);
+ const unique=[...new Set(candidates)].filter(Boolean);
+ if(unique.length===1){await connectWithProvider(unique[0],btn);return;}
+ if(unique.length>1){const box=document.getElementById('discoveredWallets');box.innerHTML='';unique.forEach((p,i)=>{const b=document.createElement('button');b.className='pick';b.textContent='🔐 '+(p.isMetaMask?'MetaMask':p.isTrust?'Trust Wallet':p.isCoinbaseWallet?'Coinbase Wallet':p.isOKXWallet?'OKX Wallet':'Injected Wallet '+(i+1));b.onclick=()=>connectWithProvider(p,btn);box.appendChild(b);});}
+ document.getElementById('modalWallet').style.display='flex';
+}
+async function connectWithProvider(provider,btn){
+ try{
+  if(!provider?.request)throw new Error('Provider wallet tidak ditemukan. Buka website melalui browser wallet atau pilih wallet yang tersedia.');
+  activeProvider=provider;const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!accounts?.length)throw new Error('Wallet tidak mengembalikan alamat akun.');
+  try{await provider.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x89'}]});}
+  catch(e){if(e.code===4902)throw new Error('Polygon belum tersedia di wallet. Tambahkan jaringan Polygon lalu coba lagi.');throw e;}
+  myAccount=accounts[0];document.getElementById('btnWallet').textContent='✅ '+myAccount.slice(0,6)+'...'+myAccount.slice(-4);
+  document.getElementById('screen1').style.display='none';document.getElementById('screen2').style.display='block';
+  document.getElementById('refLink').value=WEB_URL+'?ref='+myAccount;closeModal();note(null,'');loadAll();
+  provider.on?.('accountsChanged',a=>{if(!a?.length)disconnectWallet();else{myAccount=a[0];document.getElementById('btnWallet').textContent='✅ '+myAccount.slice(0,6)+'...'+myAccount.slice(-4);document.getElementById('refLink').value=WEB_URL+'?ref='+myAccount;loadAll();}});
+  provider.on?.('chainChanged',()=>loadAll());
+ }catch(e){note(btn||document.getElementById('btnWallet'),e.code===4001?t('cancelled'):(e.shortMessage||e.message||'Koneksi wallet gagal'));}
+}
+function disconnectWallet(btn){myAccount='';activeProvider=null;document.getElementById('screen2').style.display='none';
+document.getElementById('screen1').style.display='flex';
+document.getElementById('btnWallet').innerHTML='🔗 <span>'+t('connect')+'</span>';note(btn,t('disconnected'))}
+async function getAff(){const p=new ethers.BrowserProvider(activeProvider||window.ethereum);return new ethers.Contract(SALE_CONTRACT,AFF_ABI,await p.getSigner())}
+async function loadAll(btn){if(!myAccount)return;try{
+const provider=new ethers.BrowserProvider(activeProvider||window.ethereum);
+document.getElementById('balPOL').textContent=fmt(ethers.formatEther(await provider.getBalance(myAccount)));
+const token=new ethers.Contract(TOKEN_CONTRACT,['function balanceOf(address) view returns (uint256)'],provider);
+document.getElementById('balKRAX').textContent=fmt(ethers.formatEther(await token.balanceOf(myAccount)));
+const aff=new ethers.Contract(SALE_CONTRACT,AFF_ABI,provider);
+document.getElementById('directCount').textContent=(await aff.directCount(myAccount)).toString();
+document.getElementById('networkCount').textContent=(await aff.networkCount(myAccount)).toString();
+document.getElementById('claimable').textContent=fmt(ethers.formatEther(await aff.claimableBonus(myAccount)))+' KRAX';
+if(btn)note(btn,'✅');}catch(e){note(btn,t('balFail'))}}
+function setMode(m){mode=m;document.getElementById('tabBuy').className=m=='buy'?'active':'';
+document.getElementById('tabSell').className=m=='sell'?'active':'';
+document.getElementById('amount').placeholder=m=='buy'?'POL':'KRAX';
+document.getElementById('btnTrade').textContent=m=='buy'?t('buyBtn'):t('sellBtn');calculate()}
+function calculate(){const j=parseFloat(document.getElementById('amount').value)||0;const el=document.getElementById('estimate');
+if(!j){el.textContent=mode=='buy'?t('enterPOL'):t('enterKRAX');return}
+el.innerHTML=mode=='buy'?t('receive')+' <b>'+(j*100).toLocaleString('en-US')+' KRAX</b>'
+:t('receive')+' <b>'+((j/100)*0.90).toLocaleString('en-US')+' POL</b><br><small style="opacity:.75">'+t('afterFee')+'</small>'}
+async function registerMe(btn){if(!myAccount)return;try{const aff=await getAff();
+if(await aff.registered(myAccount)){note(btn,t('alreadyReg'));return}
+const up=(refParam&&ethers.isAddress(refParam)&&refParam.toLowerCase()!=myAccount.toLowerCase())?refParam:ethers.ZeroAddress;
+note(btn,t('sent'));await(await aff.register(up)).wait();note(btn,t('regOk'));loadAll();
+}catch(e){note(btn,t('failed')+(e.shortMessage||e.message||''))}}
+async function claimBonus(btn){if(!myAccount)return;try{const aff=await getAff();note(btn,t('sent'));
+await(await aff.claimBonus()).wait();note(btn,t('claimOk'));loadAll();
+}catch(e){note(btn,t('failed')+(e.shortMessage||e.message||''))}}
+async function trade(btn){const j=document.getElementById('amount').value;
+if(!j||parseFloat(j)<=0){note(btn,t('enterFirst'));return}try{
+const provider=new ethers.BrowserProvider(activeProvider||window.ethereum);const signer=await provider.getSigner();
+const aff=new ethers.Contract(SALE_CONTRACT,AFF_ABI,signer);
+if(mode=='buy'){note(btn,t('confirmBuy'));const tx=await aff.buy({value:ethers.parseEther(j)});
+note(btn,t('sent'));await tx.wait();note(btn,t('buyOk'));}
+else{const amt=ethers.parseEther(j);
+const token=new ethers.Contract(TOKEN_CONTRACT,['function approve(address,uint256) returns (bool)','function allowance(address,address) view returns (uint256)'],signer);
+if(await token.allowance(myAccount,SALE_CONTRACT)<amt){note(btn,t('step1'));await(await token.approve(SALE_CONTRACT,amt)).wait()}
+note(btn,t('step2'));const tx=await aff.sell(amt);note(btn,t('sent'));await tx.wait();note(btn,t('sellOk'));}
+loadAll();}catch(e){note(btn,t('failed')+(e.shortMessage||e.message||''))}}
+const idr=n=>'Rp '+n.toLocaleString('id-ID',{maximumFractionDigits:4});
+let chartRange='5m';
+function setChartRange(r,btn){chartRange=r;document.querySelectorAll('.chartRanges button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');loadChart();}
+async function loadChart(){const ids=['polygon-ecosystem-token','matic-network'];const days=({'5m':1,'30m':1,'1h':7,'1d':30,'1mo':365})[chartRange]||1;
+for(const id of ids){try{
+const r=await fetch('https://api.coingecko.com/api/v3/coins/'+id+'/market_chart?vs_currency=idr&days='+days);
+const d=await r.json();if(!d.prices||d.prices.length<2)continue;
+const pol=d.prices.map(p=>p[1]),krax=pol.map(p=>p/100);
+const last=krax[krax.length-1],first=krax[0];const chg=((last-first)/first*100).toFixed(2);
+document.getElementById('kraxIdr').textContent=idr(last);
+document.getElementById('chartSub').innerHTML=t('perKrax')+' • 1 POL = '+idr(pol[pol.length-1])+
+' • <b style="color:'+(chg>=0?'#00e676':'#ff6e40')+'">'+(chg>=0?'▲ +':'▼ ')+chg+'% ('+chartRange+')</b>';
+drawChart(krax,chg>=0);return;}catch(e){}}
+document.getElementById('kraxIdr').textContent='-';document.getElementById('chartSub').textContent=t('chartFail')}
+function drawChart(data,up){const c=document.getElementById('kraxChart'),x=c.getContext('2d');
+const W=c.width,H=c.height,pad=16;const min=Math.min(...data),max=Math.max(...data),range=(max-min)||1;
+x.clearRect(0,0,W,H);x.strokeStyle='rgba(0,200,255,.22)';x.lineWidth=1;
+for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke()}
+const px=i=>pad+i*(W-2*pad)/(data.length-1);const py=v=>H-pad-(v-min)/range*(H-2*pad);
+x.beginPath();data.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+x.strokeStyle=up?'#00e676':'#ff6e40';x.lineWidth=5;x.lineJoin='round';x.stroke();
+x.lineTo(px(data.length-1),H);x.lineTo(px(0),H);x.closePath();
+x.fillStyle=up?'rgba(0,230,118,.16)':'rgba(255,110,64,.16)';x.fill();
+x.beginPath();x.arc(px(data.length-1),py(data[data.length-1]),8,0,7);x.fillStyle='#f0b90b';x.fill()}
+setLang(lang);setInterval(loadChart,60000);
+</script>
+</body>
+</html>
