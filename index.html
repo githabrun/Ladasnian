@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LADAS NIAN (LADAS)</title> <link rel="icon" type="image/png" href="favicon.png">
+<title>LADAS NIAN (LADAS)</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <style>
 *{box-sizing:border-box}
@@ -34,6 +35,7 @@ p.sub{font-size:13px;opacity:.84;margin:2px 0 0}
 .infoBox{width:100%;padding:8px 10px;font-size:11.5px;line-height:1.45}
 .infoBox b{color:#f0b90b}
 .infoBox button{margin-top:6px;padding:7px 14px;border-radius:20px;font-size:12.5px}
+.welcome{font-size:13px;line-height:1.6;text-align:left;padding:14px}
 #screen2{display:none;width:100%;max-width:1180px;padding-top:52px}
 #screen2 h1{font-size:29px;color:#c9b477;margin:4px 0 13px}
 .balances{display:flex;gap:11px;margin-bottom:13px}
@@ -70,7 +72,7 @@ input{width:100%;padding:15px;font-size:18px;border-radius:13px;border:1px solid
 .chartRanges button{border:1px solid #75663d;background:#202725;color:#e8dfc5;border-radius:7px;padding:8px 14px;font-weight:700;cursor:pointer}
 .chartRanges button.active{background:linear-gradient(180deg,#d4c18a,#927b42);color:#101514}
 .siteFooter{padding:22px 10px 30px;color:#aaa58f;font-size:12px;border-top:1px solid rgba(201,180,119,.2);margin-top:12px}
-@media(min-width:760px){#screen1{display:flex;max-width:1180px;min-height:auto;gap:18px;padding-top:75px}#screen1 .chartBox{max-width:100%}#screen2{max-width:1180px}.balances{max-width:700px;margin-left:auto;margin-right:auto}.title{font-size:46px!important}}
+@media(min-width:760px){#screen1{max-width:1180px;min-height:auto;gap:18px;padding-top:75px}#screen2{max-width:1180px}.balances{max-width:700px;margin-left:auto;margin-right:auto}.title{font-size:46px!important}}
 @media(max-width:600px){body{padding:10px}#screen1,#screen2{padding-top:60px}#ladasChart{height:260px}.chartRanges button{padding:7px 11px}.balances{gap:7px}.balance .value{font-size:16px}}
 </style>
 </head>
@@ -87,10 +89,13 @@ input{width:100%;padding:15px;font-size:18px;border-radius:13px;border:1px solid
 <div><h1 class="title">LADAS NIAN</h1>
 <p class="hello" data-i18n="hello">Hello Everyone!</p>
 <p class="sub" data-i18n="sub">Gaming token on the Polygon network</p></div>
+
+<div class="infoBox card3d welcome" id="welcomeBox"></div>
+
 <div class="chartBox card3d">
 <div class="chartHead"><span>📈 LADAS / IDR</span><b id="ladasIdr">Loading...</b></div>
 <div id="chartSub">POL / IDR live</div>
-<div class="chartRanges" aria-label="Chart interval"><button class="active" onclick="setChartRange('5m',this)">5m</button><button onclick="setChartRange('30m',this)">30m</button><button onclick="setChartRange('1h',this)">1h</button><button onclick="setChartRange('1d',this)">1D</button><button onclick="setChartRange('1mo',this)">1M</button></div>
+<div class="chartRanges"><button class="active" onclick="setChartRange('5m',this)">5m</button><button onclick="setChartRange('30m',this)">30m</button><button onclick="setChartRange('1h',this)">1h</button><button onclick="setChartRange('1d',this)">1D</button><button onclick="setChartRange('1mo',this)">1M</button></div>
 <canvas id="ladasChart" width="680" height="380"></canvas>
 </div>
 <div class="price card3d"><span data-i18n="price">PRICE 1 Polygon</span> : <span>100 LADAS</span></div>
@@ -188,13 +193,14 @@ input{width:100%;padding:15px;font-size:18px;border-radius:13px;border:1px solid
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
+const WELCOME={
+id:`🌶️ <b>Selamat datang di LADAS NIAN!</b><br><br>LADAS adalah token meme, dibuat buat lucu-lucuan dan seru-seruan bareng komunitas. Bukan janji kaya mendadak, bukan pula jalan pintas. Anggap saja seperti sambal: pedasnya terasa, tapi yang bikin nagih itu kebersamaannya.<br><br>Kalau kamu bergabung dan hold LADAS, kamu bukan cuma pegang token, kamu jadi bagian dari keluarga yang saling dukung, saling sapa, dan tumbuh bareng pelan-pelan.<br><br>Hold dengan santai, pakai uang dingin, jangan pakai uang dapur. Rezeki sudah ada yang ngatur, tugas kita ikhtiar yang baik dan tetap tersenyum. Semoga yang bergabung di sini diberi kesehatan, kelancaran rezeki, dan hati yang lapang. Aamiin. 🤲<br><br><b>Pedas boleh, panik jangan. LADAS NIAN, gas bareng! 🔥</b>`,
+en:`🌶️ <b>Welcome to LADAS NIAN!</b><br><br>LADAS is a meme token, made for fun and good times with the community. It is not a promise of getting rich quick, and it is not a shortcut. Think of it like chili sauce: the spice is real, but what keeps you coming back is the togetherness.<br><br>When you join and hold LADAS, you are not just holding a token, you become part of a family that supports each other, greets each other, and grows together slowly.<br><br>Hold calmly, use money you can afford, never money for daily needs. Fortune is already arranged, our job is to strive well and keep smiling. May everyone who joins here be given health, smooth fortune, and a generous heart. Amen. 🤲<br><br><b>Spicy is fine, panic is not. LADAS NIAN, let us go together! 🔥</b>`};
 const T={
-en:{connect:"Connect Wallet",hello:"Hello Everyone!",sub:"Gaming token on the Polygon network",info1:"⚠️ Wallet will not connect from Chrome? Open in your wallet browser:",copyLink:"Copy Link",price:"PRICE 1 Polygon",hint:"Connect your wallet to enter trading",tradeTitle:"Trade LADAS",refresh:"Refresh Balance",buy:"BUY",sell:"SELL",buyBtn:"BUY LADAS",sellBtn:"SELL LADAS",chooseWallet:"Choose Your Wallet",stillFail:"Still cannot connect? Open this link inside your wallet browser:",close:"Close",enterPOL:"Enter POL amount",enterLADAS:"Enter LADAS amount (minimum 100)",receive:"You receive",afterFee:"after 15% sell fee",copied:"✅ Copied",cancelled:"Connection cancelled",balFail:"Failed to load balance",enterFirst:"Enter an amount first",minSell:"Minimum sell is 100 LADAS",confirmBuy:"Confirm the purchase in your wallet...",sent:"Transaction sent, waiting...",buyOk:"✅ LADAS purchase successful!",step1:"Step 1: allow the contract to take your LADAS...",step2:"Step 2: confirm the sale...",sellOk:"✅ Sale successful, POL sent to your wallet!",failed:"Failed: ",disconnect:"Disconnect",disconnected:"Disconnected. See you again!",sellFee:"Sell fee total",bonusInfo:"Affiliate fee is paid in POL from every sale below you: level 1 gets 5%, level 2 gets 2%, levels 3-10 get 1% each. Register first with your upline link so your position is recorded.",direct:"Direct people below you",network:"Total network below you",register:"Register Affiliate",copyRef:"Copy Referral Link",regOk:"✅ Affiliate registered",alreadyReg:"You are already registered",community:"Community",liquidity:"Liquidity",team:"Team (Vesting)",reserve:"Reserve",m1:"March 2027",m2:"April 2027",m3:"May 2027",m4:"June 2027",m5:"July 2027",m6:"August 2027",m7:"September 2027",m8:"October 2027",m9:"November 2027",m10:"December 2027",m11:"January 2028",m12:"February 2028",r1:"LADAS Launch",r3:"Community Airdrop",r4:"DEX Liquidity",r7:"Audit & Security",r8:"Ecosystem",r10:"Listing Preparation",chartFail:"Price unavailable, retrying...",perLadas:"per 1 LADAS",days7:"7 days"},
-id:{connect:"Connect Wallet",hello:"Hallo Semuanya!",sub:"Token gaming di jaringan Polygon",info1:"⚠️ Wallet tidak tersambung dari Chrome? Buka di browser wallet:",copyLink:"Copy Link",price:"HARGA 1 Polygon",hint:"Connect wallet untuk masuk jual beli",tradeTitle:"Jual Beli LADAS",refresh:"Refresh Saldo",buy:"BELI",sell:"JUAL",buyBtn:"BELI LADAS",sellBtn:"JUAL LADAS",chooseWallet:"Pilih Wallet Anda",stillFail:"Masih tidak bisa? Buka link ini di browser wallet Anda:",close:"Tutup",enterPOL:"Masukkan jumlah POL",enterLADAS:"Masukkan jumlah LADAS (minimal 100)",receive:"Anda dapat",afterFee:"setelah potongan sell 15%",copied:"✅ Tersalin",cancelled:"Koneksi dibatalkan",balFail:"Gagal memuat saldo",enterFirst:"Isi jumlah dulu",minSell:"Jual minimal 100 LADAS",confirmBuy:"Konfirmasi pembelian di wallet...",sent:"Transaksi terkirim, menunggu...",buyOk:"✅ Berhasil beli LADAS!",step1:"Langkah 1: izinkan kontrak mengambil LADAS Anda...",step2:"Langkah 2: konfirmasi penjualan...",sellOk:"✅ Berhasil jual, POL masuk wallet!",failed:"Gagal: ",disconnect:"Disconnect",disconnected:"Sudah disconnect. Sampai jumpa!",sellFee:"Total fee jual",bonusInfo:"Fee affiliate dibayar pakai POL dari setiap penjualan di bawahmu: level 1 dapat 5%, level 2 dapat 2%, level 3-10 dapat 1% per level. Daftar dulu pakai link upline biar posisimu tercatat.",direct:"Orang langsung di bawahmu",network:"Total jaringan di bawahmu",register:"Daftar Affiliate",copyRef:"Copy Link Referral",regOk:"✅ Affiliate terdaftar",alreadyReg:"Kamu sudah terdaftar",community:"Komunitas",liquidity:"Likuiditas",team:"Tim (Vesting)",reserve:"Cadangan",m1:"Maret 2027",m2:"April 2027",m3:"Mei 2027",m4:"Juni 2027",m5:"Juli 2027",m6:"Agustus 2027",m7:"September 2027",m8:"Oktober 2027",m9:"November 2027",m10:"Desember 2027",m11:"Januari 2028",m12:"Februari 2028",r1:"Peluncuran LADAS",r3:"Airdrop Komunitas",r4:"Likuiditas DEX",r7:"Audit & Keamanan",r8:"Ekosistem",r10:"Persiapan Listing",chartFail:"Harga belum tersedia, mencoba lagi...",perLadas:"per 1 LADAS",days7:"7 hari"},
-zh:{connect:"连接钱包",hello:"大家好！",sub:"Polygon 网络上的游戏代币",info1:"⚠️ 在 Chrome 无法连接钱包？请在钱包浏览器中打开：",copyLink:"复制链接",price:"价格 1 Polygon",hint:"连接钱包进入交易",tradeTitle:"交易 LADAS",refresh:"刷新余额",buy:"买入",sell:"卖出",buyBtn:"买入 LADAS",sellBtn:"卖出 LADAS",chooseWallet:"选择您的钱包",stillFail:"还是无法连接？请在钱包浏览器中打开此链接：",close:"关闭",enterPOL:"输入 POL 数量",enterLADAS:"输入 LADAS 数量（最少 100）",receive:"您将收到",afterFee:"扣除 15% 卖出费用后",copied:"✅ 已复制",cancelled:"连接已取消",balFail:"余额加载失败",enterFirst:"请先输入数量",minSell:"最少卖出 100 LADAS",confirmBuy:"请在钱包中确认购买...",sent:"交易已发送，等待中...",buyOk:"✅ 成功买入 LADAS！",step1:"第 1 步：允许合约使用您的 LADAS...",step2:"第 2 步：确认卖出...",sellOk:"✅ 卖出成功，POL 已发送到您的钱包！",failed:"失败：",disconnect:"断开连接",disconnected:"已断开连接。再见！",sellFee:"卖出费用总计",bonusInfo:"联盟费用以 POL 支付，来自您下线的每笔卖出：第 1 级 5%，第 2 级 2%，第 3-10 级各 1%。请先用上线链接注册。",direct:"您的直接下线",network:"您的总网络",register:"注册联盟",copyRef:"复制推荐链接",regOk:"✅ 联盟注册成功",alreadyReg:"您已注册",community:"社区",liquidity:"流动性",team:"团队（锁仓）",reserve:"储备",m1:"2027年3月",m2:"2027年4月",m3:"2027年5月",m4:"2027年6月",m5:"2027年7月",m6:"2027年8月",m7:"2027年9月",m8:"2027年10月",m9:"2027年11月",m10:"2027年12月",m11:"2028年1月",m12:"2028年2月",r1:"LADAS 上线",r3:"社区空投",r4:"DEX 流动性",r7:"审计与安全",r8:"生态系统",r10:"上市准备",chartFail:"价格暂不可用，正在重试...",perLadas:"每 1 LADAS",days7:"7 天"},
-ms:{connect:"Sambung Dompet",hello:"Hai Semua!",sub:"Token permainan di rangkaian Polygon",info1:"⚠️ Dompet tidak dapat disambung dari Chrome? Buka dalam pelayar dompet:",copyLink:"Salin Pautan",price:"HARGA 1 Polygon",hint:"Sambung dompet untuk masuk dagangan",tradeTitle:"Dagang LADAS",refresh:"Segar Semula Baki",buy:"BELI",sell:"JUAL",buyBtn:"BELI LADAS",sellBtn:"JUAL LADAS",chooseWallet:"Pilih Dompet Anda",stillFail:"Masih tidak boleh? Buka pautan ini dalam pelayar dompet anda:",close:"Tutup",enterPOL:"Masukkan jumlah POL",enterLADAS:"Masukkan jumlah LADAS (minimum 100)",receive:"Anda terima",afterFee:"selepas potongan jualan 15%",copied:"✅ Disalin",cancelled:"Sambungan dibatalkan",balFail:"Gagal memuatkan baki",enterFirst:"Isi jumlah dahulu",minSell:"Jualan minimum 100 LADAS",confirmBuy:"Sahkan pembelian dalam dompet...",sent:"Transaksi dihantar, menunggu...",buyOk:"✅ Berjaya beli LADAS!",step1:"Langkah 1: benarkan kontrak mengambil LADAS anda...",step2:"Langkah 2: sahkan jualan...",sellOk:"✅ Berjaya jual, POL masuk dompet!",failed:"Gagal: ",disconnect:"Putus Sambungan",disconnected:"Sudah putus sambungan. Jumpa lagi!",sellFee:"Jumlah fi jualan",bonusInfo:"Fi affiliate dibayar dalam POL dari setiap jualan di bawah anda: aras 1 dapat 5%, aras 2 dapat 2%, aras 3-10 dapat 1% setiap aras. Daftar dahulu dengan pautan upline.",direct:"Orang terus di bawah anda",network:"Jumlah rangkaian di bawah anda",register:"Daftar Affiliate",copyRef:"Salin Pautan Rujukan",regOk:"✅ Affiliate berdaftar",alreadyReg:"Anda sudah berdaftar",community:"Komuniti",liquidity:"Kecairan",team:"Pasukan (Vesting)",reserve:"Rizab",m1:"Mac 2027",m2:"April 2027",m3:"Mei 2027",m4:"Jun 2027",m5:"Julai 2027",m6:"Ogos 2027",m7:"September 2027",m8:"Oktober 2027",m9:"November 2027",m10:"Disember 2027",m11:"Januari 2028",m12:"Februari 2028",r1:"Pelancaran LADAS",r3:"Airdrop Komuniti",r4:"Kecairan DEX",r7:"Audit & Keselamatan",r8:"Ekosistem",r10:"Persediaan Penyenaraian",chartFail:"Harga belum tersedia, mencuba lagi...",perLadas:"setiap 1 LADAS",days7:"7 hari"},
-vi:{connect:"Kết Nối Ví",hello:"Xin Chào Mọi Người!",sub:"Token game trên mạng Polygon",info1:"⚠️ Ví không kết nối được từ Chrome? Mở trong trình duyệt ví:",copyLink:"Sao Chép Liên Kết",price:"GIÁ 1 Polygon",hint:"Kết nối ví để vào giao dịch",tradeTitle:"Giao Dịch LADAS",refresh:"Làm Mới Số Dư",buy:"MUA",sell:"BÁN",buyBtn:"MUA LADAS",sellBtn:"BÁN LADAS",chooseWallet:"Chọn Ví Của Bạn",stillFail:"Vẫn không được? Mở liên kết này trong trình duyệt ví của bạn:",close:"Đóng",enterPOL:"Nhập số lượng POL",enterLADAS:"Nhập số lượng LADAS (tối thiểu 100)",receive:"Bạn nhận",afterFee:"sau phí bán 15%",copied:"✅ Đã sao chép",cancelled:"Đã hủy kết nối",balFail:"Không tải được số dư",enterFirst:"Nhập số lượng trước",minSell:"Bán tối thiểu 100 LADAS",confirmBuy:"Xác nhận mua trong ví...",sent:"Đã gửi giao dịch, đang chờ...",buyOk:"✅ Mua LADAS thành công!",step1:"Bước 1: cho phép hợp đồng lấy LADAS của bạn...",step2:"Bước 2: xác nhận bán...",sellOk:"✅ Bán thành công, POL đã vào ví!",failed:"Thất bại: ",disconnect:"Ngắt Kết Nối",disconnected:"Đã ngắt kết nối. Hẹn gặp lại!",sellFee:"Tổng phí bán",bonusInfo:"Phí affiliate trả bằng POL từ mỗi lần bán bên dưới bạn: cấp 1 nhận 5%, cấp 2 nhận 2%, cấp 3-10 nhận 1% mỗi cấp. Đăng ký trước bằng liên kết upline.",direct:"Người trực tiếp dưới bạn",network:"Tổng mạng dưới bạn",register:"Đăng Ký Affiliate",copyRef:"Sao Chép Liên Kết Giới Thiệu",regOk:"✅ Đã đăng ký affiliate",alreadyReg:"Bạn đã đăng ký rồi",community:"Cộng Đồng",liquidity:"Thanh Khoản",team:"Đội Ngũ (Vesting)",reserve:"Dự Trữ",m1:"Tháng 3 2027",m2:"Tháng 4 2027",m3:"Tháng 5 2027",m4:"Tháng 6 2027",m5:"Tháng 7 2027",m6:"Tháng 8 2027",m7:"Tháng 9 2027",m8:"Tháng 10 2027",m9:"Tháng 11 2027",m10:"Tháng 12 2027",m11:"Tháng 1 2028",m12:"Tháng 2 2028",r1:"Ra Mắt LADAS",r3:"Airdrop Cộng Đồng",r4:"Thanh Khoản DEX",r7:"Kiểm Toán & Bảo Mật",r8:"Hệ Sinh Thái",r10:"Chuẩn Bị Niêm Yết",chartFail:"Chưa có giá, đang thử lại...",perLadas:"mỗi 1 LADAS",days7:"7 ngày"}};
-let lang=localStorage.getItem('ladas_lang')||'en';
+en:{connect:"Connect Wallet",hello:"Hello Everyone!",sub:"Gaming token on the Polygon network",info1:"⚠️ Wallet will not connect from Chrome? Open in your wallet browser:",copyLink:"Copy Link",price:"PRICE 1 Polygon",hint:"Connect your wallet to enter trading",tradeTitle:"Trade LADAS",refresh:"Refresh Balance",buy:"BUY",sell:"SELL",buyBtn:"BUY LADAS",sellBtn:"SELL LADAS",chooseWallet:"Choose Your Wallet",stillFail:"Still cannot connect? Open this link inside your wallet browser:",close:"Close",enterPOL:"Enter POL amount",enterLADAS:"Enter LADAS amount (minimum 100)",receive:"You receive",afterFee:"after 15% sell fee",copied:"✅ Copied",cancelled:"Connection cancelled",balFail:"Failed to load balance",enterFirst:"Enter an amount first",minSell:"Minimum sell is 100 LADAS",confirmBuy:"Confirm the purchase in your wallet...",sent:"Transaction sent, waiting...",buyOk:"✅ LADAS purchase successful!",step1:"Step 1: allow the contract to take your LADAS...",step2:"Step 2: confirm the sale...",sellOk:"✅ Sale successful, POL sent to your wallet!",failed:"Failed: ",disconnect:"Disconnect",disconnected:"Disconnected. See you again!",sellFee:"Sell fee total",bonusInfo:"Affiliate fee is paid in POL from every sale below you: level 1 gets 5%, level 2 gets 2%, levels 3-10 get 1% each. Register first with your upline link so your position is recorded.",direct:"Direct people below you",network:"Total network below you",register:"Register Affiliate",copyRef:"Copy Referral Link",regOk:"✅ Affiliate registered",alreadyReg:"You are already registered",community:"Community",liquidity:"Liquidity",team:"Team (Vesting)",reserve:"Reserve",m1:"March 2027",m2:"April 2027",m3:"May 2027",m4:"June 2027",m5:"July 2027",m6:"August 2027",m7:"September 2027",m8:"October 2027",m9:"November 2027",m10:"December 2027",m11:"January 2028",m12:"February 2028",r1:"LADAS Launch",r3:"Community Airdrop",r4:"DEX Liquidity",r7:"Audit & Security",r8:"Ecosystem",r10:"Listing Preparation",chartFail:"Price unavailable, retrying...",perLadas:"per 1 LADAS"},
+id:{connect:"Connect Wallet",hello:"Hallo Semuanya!",sub:"Token gaming di jaringan Polygon",info1:"⚠️ Wallet tidak tersambung dari Chrome? Buka di browser wallet:",copyLink:"Copy Link",price:"HARGA 1 Polygon",hint:"Connect wallet untuk masuk jual beli",tradeTitle:"Jual Beli LADAS",refresh:"Refresh Saldo",buy:"BELI",sell:"JUAL",buyBtn:"BELI LADAS",sellBtn:"JUAL LADAS",chooseWallet:"Pilih Wallet Anda",stillFail:"Masih tidak bisa? Buka link ini di browser wallet Anda:",close:"Tutup",enterPOL:"Masukkan jumlah POL",enterLADAS:"Masukkan jumlah LADAS (minimal 100)",receive:"Anda dapat",afterFee:"setelah potongan sell 15%",copied:"✅ Tersalin",cancelled:"Koneksi dibatalkan",balFail:"Gagal memuat saldo",enterFirst:"Isi jumlah dulu",minSell:"Jual minimal 100 LADAS",confirmBuy:"Konfirmasi pembelian di wallet...",sent:"Transaksi terkirim, menunggu...",buyOk:"✅ Berhasil beli LADAS!",step1:"Langkah 1: izinkan kontrak mengambil LADAS Anda...",step2:"Langkah 2: konfirmasi penjualan...",sellOk:"✅ Berhasil jual, POL masuk wallet!",failed:"Gagal: ",disconnect:"Disconnect",disconnected:"Sudah disconnect. Sampai jumpa!",sellFee:"Total fee jual",bonusInfo:"Fee affiliate dibayar pakai POL dari setiap penjualan di bawahmu: level 1 dapat 5%, level 2 dapat 2%, level 3-10 dapat 1% per level. Daftar dulu pakai link upline biar posisimu tercatat.",direct:"Orang langsung di bawahmu",network:"Total jaringan di bawahmu",register:"Daftar Affiliate",copyRef:"Copy Link Referral",regOk:"✅ Affiliate terdaftar",alreadyReg:"Kamu sudah terdaftar",community:"Komunitas",liquidity:"Likuiditas",team:"Tim (Vesting)",reserve:"Cadangan",m1:"Maret 2027",m2:"April 2027",m3:"Mei 2027",m4:"Juni 2027",m5:"Juli 2027",m6:"Agustus 2027",m7:"September 2027",m8:"Oktober 2027",m9:"November 2027",m10:"Desember 2027",m11:"Januari 2028",m12:"Februari 2028",r1:"Peluncuran LADAS",r3:"Airdrop Komunitas",r4:"Likuiditas DEX",r7:"Audit & Keamanan",r8:"Ekosistem",r10:"Persiapan Listing",chartFail:"Harga belum tersedia, mencoba lagi...",perLadas:"per 1 LADAS"}};
+T.zh=T.en;T.ms=T.id;T.vi=T.en;
+let lang=localStorage.getItem('ladas_lang')||'id';
 let mode='buy',myAccount='',lastBtn=null;
 const SALE_CONTRACT='0x9bF32B507a88FC1aC41084E593b894Aa0481Ae5C';
 const TOKEN_CONTRACT='0x065C4beeACfefA98D4773a443E64020e07CF26Ab';
@@ -209,43 +215,65 @@ let n=b.nextElementSibling;if(!n||!n.classList.contains('note')){n=document.crea
 n.textContent=msg;n.style.display='block';n.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function setLang(l){lang=l;localStorage.setItem('ladas_lang',l);document.documentElement.lang=l;
 document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+document.getElementById('welcomeBox').innerHTML=WELCOME[l]||WELCOME.en;
 document.getElementById('langSelect').value=l;document.getElementById('disconnectLabel').textContent=t('disconnect');setMode(mode);loadChart()}
 function copyText(txt,btn){if(!txt)return;navigator.clipboard.writeText(txt);note(btn,t('copied'))}
 function closeModal(){document.getElementById('modalWallet').style.display='none'}
-let activeProvider=null, discoveredProviders=[];
-const providerLabel=p=>p?.info?.name||p?.info?.rdns||'Injected Wallet';
-function discoverWallets(){
- const box=document.getElementById('discoveredWallets');if(!box)return;box.innerHTML='';
- discoveredProviders.forEach(entry=>{const b=document.createElement('button');b.className='pick';b.textContent='🔐 '+providerLabel(entry);b.onclick=()=>connectWithProvider(entry.provider);box.appendChild(b);});
-}
-window.addEventListener('eip6963:announceProvider',ev=>{const d=ev.detail;if(d?.provider&&!discoveredProviders.some(x=>x.info?.uuid===d.info?.uuid)){discoveredProviders.push(d);discoverWallets();}});
+let activeProvider=null,discoveredProviders=[];
+window.addEventListener('eip6963:announceProvider',ev=>{const d=ev.detail;if(d?.provider&&!discoveredProviders.some(x=>x.info?.uuid===d.info?.uuid))discoveredProviders.push(d);});
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 function openWallet(w){
  const map={metamask:'https://metamask.app.link/dapp/'+LINK,trust:'https://link.trustwallet.com/open_url?coin_id=966&url='+encodeURIComponent(WEB_URL),okx:'okx://wallet/dapp/url?dappUrl='+encodeURIComponent(WEB_URL),tp:'tpoutside://open?params='+encodeURIComponent(JSON.stringify({url:WEB_URL}))};
  if(map[w])location.href=map[w];document.getElementById('walletInfo').style.display='block';
 }
+async function findProviders(){
+ window.dispatchEvent(new Event('eip6963:requestProvider'));
+ await new Promise(s=>setTimeout(s,800));
+ const list=[...discoveredProviders.map(x=>x.provider)];
+ if(window.ethereum?.providers)list.push(...window.ethereum.providers);
+ [window.ethereum,window.trustwallet,window.okxwallet,window.tokenpocket].forEach(p=>{if(p)list.push(p)});
+ return [...new Set(list)].filter(p=>p&&p.request);
+}
 async function connectWallet(btn){
  if(myAccount)return;
- const candidates=[...discoveredProviders.map(x=>x.provider)];
- if(window.ethereum?.providers)candidates.push(...window.ethereum.providers);
- if(window.ethereum)candidates.push(window.ethereum);
- const unique=[...new Set(candidates)].filter(Boolean);
+ note(btn,'Mencari wallet...');
+ const unique=await findProviders();
+ note(btn,'');
  if(unique.length===1){await connectWithProvider(unique[0],btn);return;}
- if(unique.length>1){const box=document.getElementById('discoveredWallets');box.innerHTML='';unique.forEach((p,i)=>{const b=document.createElement('button');b.className='pick';b.textContent='🔐 '+(p.isMetaMask?'MetaMask':p.isTrust?'Trust Wallet':p.isCoinbaseWallet?'Coinbase Wallet':p.isOKXWallet?'OKX Wallet':'Injected Wallet '+(i+1));b.onclick=()=>connectWithProvider(p,btn);box.appendChild(b);});}
+ if(unique.length>1){
+  const box=document.getElementById('discoveredWallets');box.innerHTML='';
+  unique.forEach((p,i)=>{
+   const b=document.createElement('button');b.className='pick';
+   b.textContent='🔐 '+(p.isMetaMask?'MetaMask':p.isTrust?'Trust Wallet':p.isCoinbaseWallet?'Coinbase Wallet':p.isOKXWallet?'OKX Wallet':'Wallet '+(i+1));
+   b.onclick=()=>connectWithProvider(p,btn);box.appendChild(b);
+  });
+ }
  document.getElementById('modalWallet').style.display='flex';
 }
 async function connectWithProvider(provider,btn){
  try{
-  if(!provider?.request)throw new Error('Provider wallet tidak ditemukan. Buka website melalui browser wallet atau pilih wallet yang tersedia.');
-  activeProvider=provider;const accounts=await provider.request({method:'eth_requestAccounts'});
+  if(!provider?.request)throw new Error('Provider wallet tidak ditemukan. Buka website melalui browser wallet.');
+  activeProvider=provider;
+  const accounts=await provider.request({method:'eth_requestAccounts'});
   if(!accounts?.length)throw new Error('Wallet tidak mengembalikan alamat akun.');
   try{await provider.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x89'}]});}
-  catch(e){if(e.code===4902)throw new Error('Polygon belum tersedia di wallet. Tambahkan jaringan Polygon lalu coba lagi.');throw e;}
-  myAccount=accounts[0];document.getElementById('btnWallet').textContent='✅ '+myAccount.slice(0,6)+'...'+myAccount.slice(-4);
-  document.getElementById('screen1').style.display='none';document.getElementById('screen2').style.display='block';
-  document.getElementById('refLink').value=WEB_URL+'?ref='+myAccount;closeModal();note(null,'');loadAll();
-  provider.on?.('accountsChanged',a=>{if(!a?.length)disconnectWallet();else{myAccount=a[0];document.getElementById('btnWallet').textContent='✅ '+myAccount.slice(0,6)+'...'+myAccount.slice(-4);document.getElementById('refLink').value=WEB_URL+'?ref='+myAccount;loadAll();}});
-  provider.on?.('chainChanged',()=>loadAll());
+  catch(e){
+   if(e.code!==4902)throw e;
+   await provider.request({method:'wallet_addEthereumChain',params:[{chainId:'0x89',chainName:'Polygon Mainnet',nativeCurrency:{name:'POL',symbol:'POL',decimals:18},rpcUrls:['https://polygon-rpc.com'],blockExplorerUrls:['https://polygonscan.com']}]});
+  }
+  myAccount=accounts[0];
+  document.getElementById('btnWallet').textContent='✅ '+myAccount.slice(0,6)+'...'+myAccount.slice(-4);
+  document.getElementById('screen1').style.display='none';
+  document.getElementById('screen2').style.display='block';
+  document.getElementById('refLink').value=WEB_URL+'?ref='+myAccount;
+  closeModal();note(null,'');loadAll();
+  if(!provider._ladasBound){provider._ladasBound=true;
+   provider.on?.('accountsChanged',a=>{
+    if(!a?.length)disconnectWallet();
+    else{myAccount=a[0];document.getElementById('btnWallet').textContent='✅ '+myAccount.slice(0,6)+'...'+myAccount.slice(-4);document.getElementById('refLink').value=WEB_URL+'?ref='+myAccount;loadAll();}
+   });
+   provider.on?.('chainChanged',()=>loadAll());
+  }
  }catch(e){note(btn||document.getElementById('btnWallet'),e.code===4001?t('cancelled'):(e.shortMessage||e.message||'Koneksi wallet gagal'));}
 }
 function disconnectWallet(btn){myAccount='';activeProvider=null;document.getElementById('screen2').style.display='none';
@@ -269,22 +297,34 @@ function calculate(){const j=parseFloat(String(document.getElementById('amount')
 if(!j){el.textContent=mode=='buy'?t('enterPOL'):t('enterLADAS');return}
 el.innerHTML=mode=='buy'?t('receive')+' <b>'+(j*100).toLocaleString('en-US')+' LADAS</b>'
 :t('receive')+' <b>'+((j/100)*0.85).toLocaleString('en-US')+' POL</b><br><small style="opacity:.75">'+t('afterFee')+'</small>'}
+async function waitTx(tx){
+ try{return await tx.wait();}
+ catch(e){
+  const rpc=new ethers.JsonRpcProvider('https://polygon-rpc.com');
+  for(let i=0;i<30;i++){
+   const r=await rpc.getTransactionReceipt(tx.hash).catch(()=>null);
+   if(r){if(r.status===1)return r;throw new Error('Transaksi gagal di chain');}
+   await new Promise(s=>setTimeout(s,3000));
+  }
+  throw e;
+ }
+}
 async function registerMe(btn){if(!myAccount)return;try{const aff=await getAff();
 if(await aff.registered(myAccount)){note(btn,t('alreadyReg'));return}
 const up=(refParam&&ethers.isAddress(refParam)&&refParam.toLowerCase()!=myAccount.toLowerCase())?refParam:ethers.ZeroAddress;
-note(btn,t('sent'));await(await aff.register(up)).wait();note(btn,t('regOk'));loadAll();
+note(btn,t('sent'));await waitTx(await aff.register(up,{gasLimit:200000}));note(btn,t('regOk'));loadAll();
 }catch(e){note(btn,t('failed')+(e.shortMessage||e.message||''))}}
 async function trade(btn){const j=String(document.getElementById('amount').value).replace(',','.');
 if(!j||parseFloat(j)<=0){note(btn,t('enterFirst'));return}
 if(mode=='sell'&&parseFloat(j)<100){note(btn,t('minSell'));return}try{
 const provider=new ethers.BrowserProvider(activeProvider||window.ethereum);const signer=await provider.getSigner();
 const aff=new ethers.Contract(SALE_CONTRACT,AFF_ABI,signer);
-if(mode=='buy'){note(btn,t('confirmBuy'));const tx=await aff.buy({value:ethers.parseEther(j)});
-note(btn,t('sent'));await tx.wait();note(btn,t('buyOk'));}
+if(mode=='buy'){note(btn,t('confirmBuy'));const tx=await aff.buy({value:ethers.parseEther(j),gasLimit:400000});
+note(btn,t('sent'));await waitTx(tx);note(btn,t('buyOk'));}
 else{const amt=ethers.parseEther(j);
 const token=new ethers.Contract(TOKEN_CONTRACT,['function approve(address,uint256) returns (bool)','function allowance(address,address) view returns (uint256)'],signer);
-if(await token.allowance(myAccount,SALE_CONTRACT)<amt){note(btn,t('step1'));await(await token.approve(SALE_CONTRACT,amt)).wait()}
-note(btn,t('step2'));const tx=await aff.sell(amt);note(btn,t('sent'));await tx.wait();note(btn,t('sellOk'));}
+if(await token.allowance(myAccount,SALE_CONTRACT)<amt){note(btn,t('step1'));await waitTx(await token.approve(SALE_CONTRACT,amt,{gasLimit:100000}))}
+note(btn,t('step2'));const tx=await aff.sell(amt,{gasLimit:600000});note(btn,t('sent'));await waitTx(tx);note(btn,t('sellOk'));}
 loadAll();}catch(e){note(btn,t('failed')+(e.shortMessage||e.message||''))}}
 const idr=n=>'Rp '+n.toLocaleString('id-ID',{maximumFractionDigits:4});
 let chartRange='5m';
