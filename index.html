@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LADAS NIAN (LADAS)</title>
-<link rel="icon" type="image/png" href="favicon.png?v=11">
-<link rel="apple-touch-icon" href="logo.png?v=11">
+<link rel="icon" type="image/png" href="favicon.png?v=12">
+<link rel="apple-touch-icon" href="logo.png?v=12">
 <meta name="theme-color" content="#050505">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -21,7 +21,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;background:rgb
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(0,255,140,.7)}
 #btnWallet{border:none;background:#00ff8c;color:#000;font-weight:bold;padding:11px 15px;border-radius:24px;font-size:13px;cursor:pointer}
 #langSelect{position:fixed;top:72px;left:14px;z-index:49;background:#111;color:#00ff8c;border:1px solid #00ff8c;border-radius:12px;padding:8px;font-weight:bold}
-.wrap{max-width:560px;margin:0 auto;padding-top:118px}
+.wrap{max-width:560px;margin:0 auto;padding-top:138px}
 .card{background:#101510;border:1px solid #223528;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .btn{width:100%;border:none;background:linear-gradient(90deg,#00e676,#00ff8c);color:#000;font-weight:bold;font-size:16px;padding:16px;border-radius:14px;margin:6px 0;cursor:pointer}
 .btnDark{background:#1a241c;color:#00ff8c;border:1px solid #00ff8c}
@@ -78,9 +78,9 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 </style>
 </head>
 <body>
-<div id="loading"><img src="logo.png?v=11" alt="LADAS"><div style="font-size:25px;font-weight:bold;letter-spacing:3px">LADAS <span class="green">NIAN</span></div><div class="loadbar"><div></div></div><div class="grey">Loading...</div></div>
+<div id="loading"><img src="logo.png?v=12" alt="LADAS"><div style="font-size:25px;font-weight:bold;letter-spacing:3px">LADAS <span class="green">NIAN</span></div><div class="loadbar"><div></div></div><div class="grey">Loading...</div></div>
 <header>
-<div class="brand"><img src="logo.png?v=11" alt="LADAS"><span>LADAS <span class="green">NIAN</span></span></div>
+<div class="brand"><img src="logo.png?v=12" alt="LADAS"><span>LADAS <span class="green">NIAN</span></span></div>
 <button id="btnWallet" onclick="connectWallet(this)">Connect Wallet</button>
 </header>
 <select id="langSelect" onchange="setLang(this.value)"><option value="id">🌐 ID</option><option value="en">🌐 EN</option></select>
@@ -88,7 +88,7 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 
 <main id="screen1" class="wrap">
 <section class="hero">
-<img src="logo.png?v=11" alt="LADAS NIAN">
+<img src="logo.png?v=12" alt="LADAS NIAN">
 <h1>LADAS <span class="green">NIAN</span></h1>
 <div class="grey">☕️ APO KABAR WONG KITO GALO ☕️<br><span data-i18n="sub">Token meme di jaringan Polygon</span></div>
 <button class="btn" onclick="connectWallet(this)">🔗 Connect Wallet</button>
@@ -117,7 +117,7 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 <main id="screen2" class="wrap">
 <section class="page active" id="page-home">
 <div class="hero">
-<img src="logo.png?v=11" alt="LADAS">
+<img src="logo.png?v=12" alt="LADAS">
 <h1>LADAS <span class="green">NIAN</span></h1>
 <div class="grey">1 POLYGON = 100 LADAS</div>
 </div>
@@ -170,7 +170,7 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 <section class="page" id="page-stake">
 <h2>🔒 Stake</h2>
 <section class="card" style="text-align:center">
-<img src="logo.png?v=11" alt="LADAS" style="width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 40px rgba(0,255,140,.7)">
+<img src="logo.png?v=12" alt="LADAS" style="width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 0 40px rgba(0,255,140,.7)">
 <h3 class="green">COMING SOON</h3>
 <p class="grey">Staking LADAS sedang disiapkan.</p>
 <div class="row"><span>Staked Amount</span><b>0 LADAS</b></div>
@@ -186,7 +186,7 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 <section class="card">
 <div class="grey">Total Assets</div>
 <div class="asset"><div class="coin">P</div><div class="grow"><b>Polygon</b><div class="grey">POL</div></div><div class="amt" id="balPOL">-</div></div>
-<div class="asset"><img src="logo.png?v=11" alt="LADAS"><div class="grow"><b>LADAS NIAN</b><div class="grey">LADAS</div></div><div class="amt" id="balLADAS">-</div></div>
+<div class="asset"><img src="logo.png?v=12" alt="LADAS"><div class="grow"><b>LADAS NIAN</b><div class="grey">LADAS</div></div><div class="amt" id="balLADAS">-</div></div>
 <button class="btn" onclick="loadAll(this)">🔄 Refresh</button>
 <button class="btn btnRed" onclick="disconnectWallet(this)">🚪 Disconnect</button>
 </section>
@@ -254,9 +254,9 @@ const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k,fmt=n=>Number(n).toLocaleString('en
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');
 document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===p));window.scrollTo(0,0)}
 function note(btn,msg){document.querySelectorAll('.note').forEach(n=>n.style.display='none');if(!msg)return;if(btn)lastBtn=btn;const b=btn||lastBtn;
-if(!b||b.id=='btnWallet'){const n=$('noteWallet');n.textContent=msg;n.style.display='block';return}
+if(!b||b.id=='btnWallet'){const n=$('noteWallet');n.textContent=msg;n.style.display='block';setTimeout(()=>n.style.display='none',3000);return}
 let n=b.nextElementSibling;if(!n||!n.classList.contains('note')){n=document.createElement('div');n.className='note';b.after(n)}
-n.textContent=msg;n.style.display='block'}
+n.textContent=msg;n.style.display='block';setTimeout(()=>n.style.display='none',3000)}
 function setLang(l){lang=l;localStorage.setItem('ladas_lang',l);document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
 $('welcomeBox').innerHTML=WELCOME[l]||WELCOME.en;$('langSelect').value=l;setMode(mode);loadChart()}
 function copyText(x,btn){if(x){navigator.clipboard.writeText(x);note(btn,t('copied'))}}
