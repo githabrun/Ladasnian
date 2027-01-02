@@ -56,8 +56,8 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 .addr{font-size:11px;word-break:break-all;color:#9db3a4;font-family:monospace}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .actions button,.actions a{padding:12px;border:none;border-radius:11px;background:#00ff8c;color:#000;font-weight:bold;text-align:center;text-decoration:none;font-size:13px;cursor:pointer}
-#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#080b09;border-top:1px solid #223528;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-#bottomNav button{flex:1;background:none;border:none;color:#8fa396;font-size:11px;font-weight:bold;cursor:pointer}
+#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#080b09;border-top:1px solid #223528;padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+#bottomNav button{flex:1;background:none;border:none;color:#8fa396;font-size:11px;font-weight:bold;cursor:pointer;padding:2px 0}
 #bottomNav button span{display:block;font-size:17px;margin-bottom:1px}
 #bottomNav button.active{color:#00ff8c}
 #modalWallet{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px}
@@ -75,11 +75,8 @@ input{width:100%;padding:16px;margin:7px 0 12px;border-radius:13px;border:1px so
 .sosmed{display:flex;justify-content:center;margin:12px 0}
 .sosmed a{width:54px;height:54px;border-radius:50%;overflow:hidden;box-shadow:0 0 20px rgba(0,255,140,.65)}
 .sosmed img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
-@media(min-width:760px){body{padding-left:24px;padding-right:24px}.wrap{max-width:1050px;margin-left:auto;margin-right:auto}.hero{padding:28px}.card{padding:22px}#ladasChart{height:340px}}@media(max-width:380px){body{padding-left:8px;padding-right:8px}.priceGrid{gap:6px}.priceTile{padding:9px}}\n</style>
- <style>
-nav{height:58px !important;padding:4px 0 !important}
-nav button,nav a{font-size:11px !important;line-height:1.3 !important;padding:2px 0 !important}
- </style>
+@media(min-width:760px){body{padding-left:24px;padding-right:24px}.wrap{max-width:1050px;margin-left:auto;margin-right:auto}.hero{padding:28px}.card{padding:22px}#ladasChart{height:340px}}@media(max-width:380px){body{padding-left:8px;padding-right:8px}.priceGrid{gap:6px}.priceTile{padding:9px}}
+</style>
 </head>
 <body>
 <div id="loading"><img src="logo.png?v=12" alt="LADAS"><div style="font-size:25px;font-weight:bold;letter-spacing:3px">LADAS <span class="green">NIAN</span></div><div class="loadbar"><div></div></div><div class="grey">Loading...</div></div>
@@ -288,7 +285,7 @@ $('amountLabel').textContent=mode==='buy'?EXTRA[lang].amountPol:EXTRA[lang].amou
 $('tabBuy').textContent=EXTRA[lang].buy;$('tabSell').textContent=EXTRA[lang].sell;
 $('btnTrade').textContent=mode==='buy'?EXTRA[lang].buyLadas:EXTRA[lang].sellLadas;
 const navLabels={home:EXTRA[lang].home,buy:EXTRA[lang].buy,stake:EXTRA[lang].stake,wallet:EXTRA[lang].wallet,network:EXTRA[lang].network};
-document.querySelectorAll('#bottomNav button').forEach(b=>{const k=b.dataset.nav;if(k&&navLabels[k])b.innerHTML=b.innerHTML.replace(/(🏠|🛒|🔒|👛|🌐)\s*.*$/u,'$1 '+navLabels[k])});
+document.querySelectorAll('#bottomNav button').forEach(b=>{const k=b.dataset.nav;if(k&&navLabels[k])b.innerHTML=b.innerHTML.replace(/<\/span>.*$/,'</span>'+navLabels[k])});
 document.querySelectorAll('.priceTile small').forEach((e,i)=>e.textContent=[EXTRA[lang].priceLabel,EXTRA[lang].polPrice,EXTRA[lang].polIdr,EXTRA[lang].ratio][i]||e.textContent);
 loadChart()}
 function copyText(x,btn){if(x){navigator.clipboard.writeText(x);note(btn,t('copied'))}}
